@@ -355,7 +355,8 @@
         var enCurso = items.filter(function (it) { return /^(acci[oó]n popular|tutela)/i.test(it.numero || '') || esperaFallo(it); });
         enCurso.forEach(function (it) {
             var caja = el('article', 'jud__caso jud__caso--curso');
-            caja.appendChild(el('p', 'jud__tag', '⚖️ En curso · ' + (esperaFallo(it) ? 'Tutela presentada' + (it.numero ? ' · ' + it.numero : '') : it.numero)));
+            var conNumero = /^(acci[oó]n popular|tutela)/i.test(it.numero || '');
+            caja.appendChild(el('p', 'jud__tag', '⚖️ En curso · ' + (conNumero ? it.numero : 'Tutela presentada' + (it.numero ? ' · ' + it.numero : ''))));
             caja.appendChild(el('h4', 'jud__titulo', it.titulo));
             var ol = el('ol', 'act-tl jud__tl');
             it.novedades.forEach(function (n) {

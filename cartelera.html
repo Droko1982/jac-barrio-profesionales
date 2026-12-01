@@ -62,12 +62,12 @@
             width: 210mm;
             min-height: 297mm;
             margin: 0 auto 2rem;
-            padding: 7mm 12mm 6mm;
+            padding: 6mm 12mm 5mm;
             background: #fff;
             box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
             display: flex;
             flex-direction: column;
-            gap: 3mm;
+            gap: 2.2mm;
         }
         .cab {
             display: flex;
@@ -124,15 +124,15 @@
             gap: 0.3mm;
             padding: 0.6mm 0.8mm;
             border-bottom: 1px solid var(--borde);
-            font-size: 8.8pt;
-            line-height: 1.26;
+            font-size: 8.6pt;
+            line-height: 1.24;
         }
         .lista li:last-child { border-bottom: none; }
         .lista--compacta li { grid-template-columns: 19mm 1fr; gap: 2mm; align-items: baseline; }
         .lista time { font-weight: 800; white-space: nowrap; color: var(--c); }
         .lista .t { font-weight: 700; }
-        .lista .m { display: block; color: var(--suave); font-size: 8.2pt; margin-top: 0.2mm; }
-        .lista .r { display: block; font-size: 8.2pt; font-weight: 700; color: var(--ambar); margin-top: 0.2mm; }
+        .lista .m { display: block; color: var(--suave); font-size: 8pt; margin-top: 0.2mm; }
+        .lista .r { display: block; font-size: 8pt; font-weight: 700; color: var(--ambar); margin-top: 0.2mm; }
         .lista .r.tarde { color: var(--rojo); }
         .bloque--hecho { margin-top: 2.5mm; }
         .lista--2col { grid-template-columns: 1fr 1fr; column-gap: 6mm; }
@@ -255,7 +255,11 @@
                 var d = document.createElement('div');
                 var tt = document.createElement('span');
                 tt.className = 't';
-                tt.textContent = it.titulo + (it.numero && !sinNumero ? ' (' + it.numero + ')' : '');
+                // En papel, de una cadena larga de números se dejan el primero y el último.
+                var num = (it.numero || '').split(' · ');
+                if (num.length > 2) num = [num[0], num[num.length - 1]];
+                num = num.join(' · ');
+                tt.textContent = it.titulo + (num && !sinNumero ? ' (' + num + ')' : '');
                 d.appendChild(tt);
                 (extra || []).forEach(function (e) {
                     var s = document.createElement('span');
