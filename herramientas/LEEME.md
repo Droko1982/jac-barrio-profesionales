@@ -72,6 +72,11 @@ de cédula, celulares, correos personales, la dirección de residencia del presi
 códigos de validación de la Alcaldía y la Personería (con ellos cualquiera descarga el
 original sin tachar) y los metadatos.
 
+Las direcciones particulares que siempre se tachan NO están en el código (el repositorio es
+público): van en `herramientas/privado/particulares.txt`, que Git no sube. En un equipo nuevo,
+copiar ese archivo de «PRIVADO - no compartir - particulares.txt» (Mi unidad, Drive de la
+Presidencia) antes de publicar; si falta, la herramienta avisa.
+
 1. Ver qué tiene el documento (imágenes numeradas y una cuadrícula en puntos):
 
    ```

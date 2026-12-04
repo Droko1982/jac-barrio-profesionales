@@ -56,7 +56,7 @@ if _PRIVADO.exists():
                      if ln.strip() and not ln.lstrip().startswith('#')]
 else:
     print(f'AVISO: falta {_PRIVADO}: no se tacharán las direcciones particulares conocidas. '
-          'Copiarlo de la carpeta privada del Drive antes de publicar.', file=sys.stderr)
+          'Copiarlo de «PRIVADO - no compartir - particulares.txt» (Mi unidad, Drive de la Presidencia).', file=sys.stderr)
 
 # Códigos con los que cualquiera puede descargar el original (sin tachar) en el portal de la entidad.
 CODIGOS = [
