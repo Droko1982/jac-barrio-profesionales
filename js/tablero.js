@@ -513,6 +513,7 @@
             avance: { icono: '📌', texto: 'Avance' },
             antecedente: { icono: '🗂️', texto: 'Antecedente, de antes de esta Junta' }
         };
+        var ESTADO_PASO = { hecho: 'ya se hizo', tramite: 'en trámite', espera: 'esperando respuesta' };
         var nombreMes = function (m) {
             var d = aFecha(m + '-01');
             var n = MESES_L[d.getMonth()];
@@ -620,13 +621,16 @@
                     return ordenG === 'antiguo' ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha);
                 });
                 pasos.forEach(function (p) {
-                    var li = el('li', 'act-tl__item gpaso gpaso--' + p.tipo);
+                    // El color (punto y franja) es el del estado ACTUAL de la actuación: verde, amarillo o rojo.
+                    var est = ESTADO_PASO[p.it.estado] ? p.it.estado : 'tramite';
+                    var li = el('li', 'act-tl__item act-tl__item--' + est + ' gpaso gpaso--' + p.tipo);
                     var tm = el('time', 'act-tl__date', corta(p.fecha));
                     tm.dateTime = p.fecha;
                     li.appendChild(tm);
                     var cuerpo = el('div', 'act-tl__body');
                     cuerpo.appendChild(el('span', 'gpaso__tipo', TIPO_INFO[p.tipo].icono + ' ' + TIPO_INFO[p.tipo].texto +
                         (p.cantidad > 1 ? ' · ' + p.cantidad + ' escritos' : '')));
+                    cuerpo.appendChild(el('span', 'gpaso__estado gpaso__estado--' + est, 'Hoy: ' + ESTADO_PASO[est]));
                     cuerpo.appendChild(el('strong', 'act-tl__title', p.it.titulo));
                     cuerpo.appendChild(el('span', 'act-tl__text', p.texto));
                     li.appendChild(cuerpo);

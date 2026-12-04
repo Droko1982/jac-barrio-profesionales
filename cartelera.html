@@ -15,7 +15,8 @@
         :root {
             --verde: #2E7D32;
             --verde-osc: #1B5E20;
-            --azul: #1565C0;
+            --amarillo: #F9A825;
+            --amarillo-osc: #8A6100;
             --ambar: #E65100;
             --rojo: #C62828;
             --texto: #1a1a2e;
@@ -99,9 +100,13 @@
         .cuenta b { font-size: 19pt; font-weight: 900; line-height: 1; color: var(--c); }
         .cuenta span { font-size: 10pt; font-weight: 700; }
         .cuenta small { flex-basis: 100%; font-size: 8.5pt; font-weight: 700; color: var(--rojo); }
+        /* Código de colores: verde = ya se hizo · amarillo = en trámite · rojo = esperando respuesta */
         .c-hecho { --c: var(--verde); }
-        .c-tramite { --c: var(--azul); }
-        .c-espera { --c: var(--ambar); }
+        .c-tramite { --c: var(--amarillo); --c-tinta: var(--amarillo-osc); }
+        .c-espera { --c: var(--rojo); }
+        .cuenta b { color: var(--c-tinta, var(--c)); }
+        .bloque--tramite h2 { color: var(--texto); }
+        .bloque--tramite .lista time { color: var(--amarillo-osc); }
 
         h2 {
             display: flex;
@@ -209,7 +214,7 @@
 
         <div class="cuerpo">
             <div class="cuerpo__der">
-                <section class="bloque" style="--c: var(--ambar)">
+                <section class="bloque" style="--c: var(--rojo)">
                     <h2>⏳ Esperando respuesta</h2>
                     <ol class="lista" id="c-espera"></ol>
                 </section>
@@ -217,12 +222,12 @@
                     <h2>✅ Ya se hizo</h2>
                     <ol class="lista lista--compacta" id="c-hecho"></ol>
                 </section>
-                <section class="bloque" id="c-tramite2-bloque" style="--c: var(--azul)" hidden>
+                <section class="bloque bloque--tramite" id="c-tramite2-bloque" style="--c: var(--amarillo)" hidden>
                     <h2>🔄 En trámite (continúa)</h2>
                     <ol class="lista" id="c-tramite2"></ol>
                 </section>
             </div>
-            <section class="bloque" style="--c: var(--azul)">
+            <section class="bloque bloque--tramite" style="--c: var(--amarillo)">
                 <h2>🔄 En trámite</h2>
                 <ol class="lista" id="c-tramite"></ol>
             </section>

@@ -3101,7 +3101,7 @@ html.text-lg {
     font-size: 2.4rem;
     font-weight: 900;
     line-height: 1;
-    color: var(--act-color, var(--color-primary));
+    color: var(--act-ink, var(--act-color, var(--color-primary)));
 }
 .act-chip__label { grid-area: label; margin-top: 0.45rem; font-size: 1rem; font-weight: 700; }
 .act-chip__note {
@@ -3112,12 +3112,70 @@ html.text-lg {
     color: var(--color-error);
 }
 
+/* Código de colores de los estados (pedido de la Presidencia, 4 dic 2026):
+   verde = ya se hizo (ganado o resuelto) · amarillo = en trámite (pendiente) · rojo = esperando respuesta.
+   «-tinta» es el tono para letras: el amarillo puro no se lee sobre blanco. */
+:root {
+    --estado-hecho: #2E7D32;
+    --estado-hecho-tinta: #2E7D32;
+    --estado-hecho-alpha: rgba(46, 125, 50, 0.1);
+    --estado-tramite: #F9A825;
+    --estado-tramite-tinta: #8A6100;
+    --estado-tramite-alpha: rgba(249, 168, 37, 0.18);
+    --estado-espera: #C62828;
+    --estado-espera-tinta: #C62828;
+    --estado-espera-alpha: rgba(198, 40, 40, 0.08);
+}
+[data-theme="dark"] {
+    --estado-hecho: #81C784;
+    --estado-hecho-tinta: #81C784;
+    --estado-hecho-alpha: rgba(129, 199, 132, 0.15);
+    --estado-tramite: #FFCA28;
+    --estado-tramite-tinta: #FFCA28;
+    --estado-tramite-alpha: rgba(255, 202, 40, 0.15);
+    --estado-espera: #EF5350;
+    --estado-espera-tinta: #FF8A80;
+    --estado-espera-alpha: rgba(239, 83, 80, 0.15);
+}
+
 .act-chip--hecho,
-.act-col--hecho { --act-color: var(--color-primary); --act-alpha: var(--color-primary-alpha); }
+.act-col--hecho { --act-color: var(--estado-hecho); --act-ink: var(--estado-hecho-tinta); --act-alpha: var(--estado-hecho-alpha); }
 .act-chip--tramite,
-.act-col--tramite { --act-color: var(--color-secondary); --act-alpha: var(--color-secondary-alpha); }
+.act-col--tramite { --act-color: var(--estado-tramite); --act-ink: var(--estado-tramite-tinta); --act-alpha: var(--estado-tramite-alpha); }
 .act-chip--espera,
-.act-col--espera { --act-color: var(--color-accent-dark); --act-alpha: var(--color-accent-alpha); }
+.act-col--espera { --act-color: var(--estado-espera); --act-ink: var(--estado-espera-tinta); --act-alpha: var(--estado-espera-alpha); }
+
+/* Leyenda de colores (tablero y línea de tiempo) */
+.semaforo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto 1.5rem;
+    padding: 0.75rem 1rem;
+    list-style: none;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+}
+.semaforo .semaforo__titulo { flex-basis: 100%; justify-content: center; font-weight: 800; }
+#gestion .semaforo { max-width: 860px; }
+.semaforo li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.semaforo__punto,
+.gpaso__estado::before {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--punto, var(--estado-hecho));
+    box-shadow: 0 0 0 2px var(--color-bg-card), 0 0 0 3px var(--punto, var(--estado-hecho));
+}
+.semaforo__punto--hecho, .gpaso__estado--hecho { --punto: var(--estado-hecho); }
+.semaforo__punto--tramite, .gpaso__estado--tramite { --punto: var(--estado-tramite); }
+.semaforo__punto--espera, .gpaso__estado--espera { --punto: var(--estado-espera); }
 
 .act-toolbar {
     display: flex;
@@ -3236,7 +3294,7 @@ html.text-lg {
     padding: 0.2rem 0.6rem;
     font-size: 0.82rem;
     font-weight: 800;
-    color: var(--act-color);
+    color: var(--act-ink, var(--act-color));
     background: var(--act-alpha);
     border-radius: var(--radius-sm);
     white-space: nowrap;
@@ -3278,12 +3336,6 @@ html.text-lg {
 [data-theme="dark"] .act-card__clock { color: #FFD54F; }
 [data-theme="dark"] .act-card__clock.is-late { color: #FF8A80; background: rgba(255, 138, 128, 0.12); }
 [data-theme="dark"] .act-chip__note { color: #FF8A80; }
-[data-theme="dark"] .act-chip--espera,
-[data-theme="dark"] .act-col--espera { --act-color: #FFCA28; }
-[data-theme="dark"] .act-chip--tramite,
-[data-theme="dark"] .act-col--tramite { --act-color: #64B5F6; }
-[data-theme="dark"] .act-chip--hecho,
-[data-theme="dark"] .act-col--hecho { --act-color: #81C784; }
 
 .act-card__last { font-size: 0.88rem; }
 
@@ -3428,9 +3480,9 @@ html.text-lg {
     box-shadow: 0 0 0 3px var(--color-bg-alt);
 }
 
-.act-tl__item--hecho { --tl-color: var(--color-primary); }
-.act-tl__item--tramite { --tl-color: var(--color-secondary); }
-.act-tl__item--espera { --tl-color: var(--color-accent); }
+.act-tl__item--hecho { --tl-color: var(--estado-hecho); }
+.act-tl__item--tramite { --tl-color: var(--estado-tramite); }
+.act-tl__item--espera { --tl-color: var(--estado-espera); }
 
 .act-tl__date {
     font-weight: 800;
@@ -5415,11 +5467,18 @@ a.tel__item--urgente:focus-visible { border-color: #8E0000; box-shadow: 0 0 0 3p
 
 .gmes__lista { margin: 0 1rem 1rem 1.9rem; }
 
-.gpaso--enviado { --tl-color: var(--color-secondary); }
-.gpaso--respuesta { --tl-color: var(--color-primary); }
-.gpaso--visita { --tl-color: var(--color-accent); }
-.gpaso--avance { --tl-color: #8E24AA; }
-.gpaso--antecedente { --tl-color: #9E9E9E; }
+/* En «Paso a paso» el punto y la franja llevan el color del estado actual de la actuación */
+.gpaso { padding-left: 0.6rem; border-left: 4px solid var(--tl-color, var(--estado-hecho)); }
+.gmes .gpaso::before { left: calc(-1.6rem - 12px); } /* compensa la franja de 4px */
+.gpaso__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+.gpaso__estado::before { content: ""; width: 0.75rem; height: 0.75rem; }
 .gmes .act-tl__item::before { box-shadow: 0 0 0 3px var(--color-bg-card); }
 
 .gpaso__tipo {
@@ -5546,3 +5605,9 @@ a.tel__item--urgente:focus-visible { border-color: #8E0000; box-shadow: 0 0 0 3p
 [data-theme="dark"] .contact__link:hover,
 [data-theme="dark"] .contact__link:focus-visible { color: #A5D6A7; }
 [data-theme="dark"] .stayup .contact__link { color: #fff; }
+
+.gestion__nota-color { margin: 0 0 0.5rem; text-align: center; font-size: 0.95rem; color: var(--color-text-secondary); }
+@media (max-width: 560px) {
+    .semaforo { flex-direction: column; align-items: flex-start; }
+    .semaforo .semaforo__titulo { justify-content: flex-start; }
+}

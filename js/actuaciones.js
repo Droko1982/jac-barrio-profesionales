@@ -207,10 +207,10 @@ window.JAC_DATOS = {
         ]
     },
     {
-        "estado": "tramite",
+        "estado": "hecho",
         "fecha": "2026-07-02",
         "numero": "JAC-003-2026 · JAC-014-2026 · JAC-021-2026",
-        "titulo": "Información sobre presupuesto participativo y postulación de dos proyectos: cámaras de seguridad y caseta comunal",
+        "titulo": "Presupuesto participativo: dos proyectos de la Junta para el barrio, cámaras de seguridad y caseta comunal",
         "entidad": "Unidad de Participación Ciudadana · Secretaría de Desarrollo Social · Planeación Municipal · Secretaría TIC",
         "plazo": 0,
         "enviados": 5,
@@ -223,11 +223,14 @@ window.JAC_DATOS = {
             ["2026-11-30", "La Junta presentó dos proyectos para el presupuesto participativo 2027: cámaras de videovigilancia comunitaria, fase 1 (cuatro puntos; valor estimado $56,1 millones), y salón comunal, fase 1: estudios, diseños y licencia (valor estimado $26,4 millones) (oficio JAC-021-2026).", "enviado"],
             ["2026-11-30", "En un segundo correo, la Junta pidió el número de radicado, el acta y los resultados de la jornada del 27 de noviembre y el calendario de las fases siguientes.", "enviado"],
             ["2026-12-02", "La Unidad de Participación Ciudadana respondió (oficio SO-PSP-5179): recibió las dos propuestas de la Junta, por $82,5 millones en total, y las tramitará para el presupuesto participativo 2027. Aclaró que recibirlas no significa que estén aprobadas ni financiadas: eso se define en la fase decisoria. La jornada deliberativa de la Comuna 10 fue el 27 de noviembre y ofreció copia del acta.", "respuesta"],
-            ["2026-12-04", "La Junta confirmó los valores de las dos propuestas ($82,5 millones en total) y pidió el acta de la jornada del 27 de noviembre, el cronograma de las fases siguientes y los requisitos para continuar.", "enviado"]
+            ["2026-12-04", "La Junta confirmó los valores de las dos propuestas ($82,5 millones en total) y pidió el acta de la jornada del 27 de noviembre, el cronograma de las fases siguientes y los requisitos para continuar.", "enviado"],
+            ["2026-12-04", "La Presidencia informa que los dos proyectos de la Junta fueron aprobados para el presupuesto participativo 2027: las cámaras de videovigilancia comunitaria y el salón comunal (caseta).", "respuesta"]
         ],
-        "pendiente": "Copia del acta del 27 de noviembre, fecha de la fase decisoria y decisión sobre los dos proyectos; presentarlos también a la Asamblea General.",
+        "pendiente": "Que la Alcaldía formule, viabilice y ejecute los dos proyectos; la Junta hará el seguimiento y los presentará a la Asamblea General.",
         "siguiente": [],
-        "logros": [],
+        "logros": [
+            ["2026-12-04", "Aprobados los dos proyectos de la Junta para el presupuesto participativo 2027: cámaras de videovigilancia comunitaria y salón comunal (caseta)."]
+        ],
         "fotos": [],
         "documentos": [
             ["JAC-003-2026-presupuesto-participativo.pdf", "Petición JAC-003-2026 (2 jul 2026)"],
