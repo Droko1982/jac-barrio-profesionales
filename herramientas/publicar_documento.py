@@ -2,10 +2,11 @@
 Prepara un PDF para publicarlo en el portal SIN datos sensibles ni firmas.
 
 Tacha de verdad (borra el texto y los pixeles, no solo los tapa):
-  - números de cédula (12.345.678, C.C. 12345678); no toca pesos ni NIT de empresas,
-  - celulares (300 000 0000),
+  - números de cédula (como 12.345.678 o C.C. 12345678); no toca pesos ni NIT de empresas,
+  - celulares (como 300 000 0000),
   - correos personales (se conservan los institucionales y el de la Junta),
-  - direcciones de residencias particulares listadas en PARTICULARES,
+  - direcciones de residencias particulares: las de PARTICULARES y las del archivo privado
+    herramientas/privado/particulares.txt (una expresión por línea; NO se sube a GitHub),
   - códigos de validación / ID de firma (con ellos se baja el original sin tachar),
   - los nombres en las líneas «Proyectó: / Elaboró: / Revisó: / Aprobó:» de los oficios (quién los redactó),
   - las firmas, códigos QR, zonas y nombres que se indiquen a mano
@@ -43,10 +44,19 @@ CORREOS_PUBLICOS = re.compile(
     r'procuraduria\.gov\.co|contraloria\.gov\.co|fiscalia\.gov\.co|4-72\.com\.co))$')
 
 # Residencias particulares que nunca se publican (no son de entidades ni del árbol).
+# Las direcciones concretas van en herramientas/privado/particulares.txt, que está en .gitignore:
+# el repositorio es público y una dirección escrita aquí quedaría publicada.
 PARTICULARES = [
     r'(?i)apartamento\s+\d+',
     r'(?i)apto\.?\s*\d+',
 ]
+_PRIVADO = Path(__file__).with_name('privado') / 'particulares.txt'
+if _PRIVADO.exists():
+    PARTICULARES += [ln.strip() for ln in _PRIVADO.read_text(encoding='utf-8').splitlines()
+                     if ln.strip() and not ln.lstrip().startswith('#')]
+else:
+    print(f'AVISO: falta {_PRIVADO}: no se tacharán las direcciones particulares conocidas. '
+          'Copiarlo de la carpeta privada del Drive antes de publicar.', file=sys.stderr)
 
 # Códigos con los que cualquiera puede descargar el original (sin tachar) en el portal de la entidad.
 CODIGOS = [
