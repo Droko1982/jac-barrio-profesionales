@@ -96,6 +96,20 @@ original sin tachar) y los metadatos.
 En la hoja, la columna `documentos` lleva uno por línea: `JAC-014-2026-tema.pdf | Oficio
 JAC-014-2026 (15 nov 2026)`. Si la hoja no tiene esa columna, se conservan los publicados.
 
+### Informe de gestión para la comunidad (Word y PDF)
+
+Con los mismos datos del tablero se arma un informe para imprimir o enviar: resumen en cifras,
+resultados logrados, lista de todas las actuaciones con su estado, detalle fecha por fecha y
+próximas fechas.
+
+```
+python herramientas/actualizar_actuaciones.py importar "ruta/al/archivo.csv"   (si cambió la hoja)
+python -I herramientas/reporte_comunidad.py . "Informe de gestión a la comunidad.docx"
+```
+
+Después se abre en Word y se guarda también como PDF. Requiere `pip install python-docx`.
+O pedírselo a Claude: *«actualiza el informe de gestión para la comunidad»*.
+
 ## 2. Próxima Asamblea
 
 En `js/actuaciones.js`, bloque `asamblea`:
