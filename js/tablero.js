@@ -94,6 +94,19 @@
         if (p && p.vencido) conteo.vencidas++;
     });
 
+    /* Resultados logrados: el campo «logros» de cada actuación, [fecha, texto] o [fecha, texto, 'juez']
+       (decisión de un juez a favor). Se muestran en la tarjeta, en «Acciones ante los jueces»
+       y en el bloque #resultados, del más reciente al más antiguo. */
+    function esJuez(lg) { return lg[2] === 'juez'; }
+    var logros = [];
+    items.forEach(function (it) {
+        (it.logros || []).forEach(function (lg) { logros.push({ fecha: lg[0], texto: lg[1], juez: esJuez(lg), it: it }); });
+    });
+    logros.sort(function (a, b) { return b.fecha.localeCompare(a.fecha) || a.it.titulo.localeCompare(b.it.titulo); });
+    conteo.logros = logros.length;
+    conteo.jueces = logros.filter(function (l) { return l.juez; }).length;
+    function idTarjeta(it) { return 'act-' + D.actuaciones.indexOf(it); }
+
     /* ---------- Contadores y fecha de actualización ---------- */
     $all('[data-act-count]').forEach(function (e) {
         var v = conteo[e.getAttribute('data-act-count')];
@@ -115,7 +128,7 @@
         [/Personer/, '⚖️'],
         [/Polic[ií]a/, '👮'],
         [/EDUA/, '🏢'],
-        [/Juzgado/, '⚖️'],
+        [/Juzgado|Tribunal/, '⚖️'],
         [/Federaci|ASOCOMUNAL/, '🤝'],
         [/Alcald|Planeaci|Hacienda|Catastro|Bienes|Participaci|Riesgo|Infraestructura|Desarrollo Social|Secretar[ií]a de/, '🏛️'],
         [/Junta Directiva|saliente|Vecinos/, '🏡']
@@ -244,6 +257,7 @@
     /* ---------- Tarjetas ---------- */
     function tarjeta(it) {
         var li = el('li', 'act-card act-card--' + it.estado);
+        li.id = idTarjeta(it);
 
         var top = el('div', 'act-card__top');
         var t = el('time', 'act-card__date', corta(it.fecha));
@@ -267,6 +281,20 @@
             li.appendChild(ent);
         }
         if (it.fotos && it.fotos.length) li.appendChild(galeria(it));
+
+        if (it.logros && it.logros.length) {
+            var caja = el('div', 'act-card__logros');
+            it.logros.forEach(function (lg) {
+                var pl = el('p', 'act-card__logro' + (esJuez(lg) ? ' act-card__logro--juez' : ''));
+                var ic = el('span', 'act-card__logro-icon', esJuez(lg) ? '⚖️' : '🏆');
+                ic.setAttribute('aria-hidden', 'true');
+                pl.appendChild(ic);
+                pl.appendChild(el('strong', null, ' Resultado, ' + corta(lg[0]) + ': '));
+                pl.appendChild(document.createTextNode(lg[1]));
+                caja.appendChild(pl);
+            });
+            li.appendChild(caja);
+        }
 
         if (it.estado === 'espera') {
             var dias = diasEntre(aFecha(it.fecha), HOY);
@@ -353,11 +381,22 @@
         // En curso: las que ya están ante un juez (por su número, o porque su próximo paso es el fallo).
         function esperaFallo(it) { return it.siguiente && it.siguiente[1] === 'fallo'; }
         var enCurso = items.filter(function (it) { return /^(acci[oó]n popular|tutela)/i.test(it.numero || '') || esperaFallo(it); });
+        // Primero las que ya tienen una decisión a favor (la más reciente arriba); luego las demás, en su orden.
+        function ultimoJuez(it) { var j = (it.logros || []).filter(esJuez); return j.length ? j[j.length - 1][0] : ''; }
+        enCurso = enCurso.map(function (it, i) { return { it: it, i: i, j: ultimoJuez(it) }; })
+            .sort(function (a, b) { return b.j.localeCompare(a.j) || a.i - b.i; })
+            .map(function (x) { return x.it; });
         enCurso.forEach(function (it) {
             var caja = el('article', 'jud__caso jud__caso--curso');
             var conNumero = /^(acci[oó]n popular|tutela)/i.test(it.numero || '');
             caja.appendChild(el('p', 'jud__tag', '⚖️ En curso · ' + (conNumero ? it.numero : 'Tutela presentada' + (it.numero ? ' · ' + it.numero : ''))));
             caja.appendChild(el('h4', 'jud__titulo', it.titulo));
+            (it.logros || []).filter(esJuez).forEach(function (lg) {
+                var pl = el('p', 'jud__logro');
+                pl.appendChild(el('strong', null, '✅ A favor, ' + corta(lg[0]) + ': '));
+                pl.appendChild(document.createTextNode(lg[1]));
+                caja.appendChild(pl);
+            });
             var ol = el('ol', 'act-tl jud__tl');
             it.novedades.forEach(function (n) {
                 var li = el('li', 'act-tl__item act-tl__item--' + (n[2] === 'antecedente' ? 'hecho' : 'tramite'));
@@ -436,6 +475,31 @@
         $all('[data-jud-count]').forEach(function (e) { e.textContent = nAcciones; });
     }
 
+    /* ---------- Resultados logrados (#resultados) ---------- */
+    var resBox = document.querySelector('[data-resultados]');
+    if (resBox && logros.length) {
+        resBox.textContent = '';
+        var olR = el('ol', 'res__lista');
+        logros.forEach(function (lg) {
+            var li = el('li', 'res__item' + (lg.juez ? ' res__item--juez' : ''));
+            var ic = el('span', 'res__icono no-leer', lg.juez ? '⚖️' : '✅');
+            ic.setAttribute('aria-hidden', 'true');
+            li.appendChild(ic);
+            var cuerpo = el('div', 'res__cuerpo');
+            var tm = el('time', 'res__fecha', corta(lg.fecha) + (lg.juez ? ' · Decisión de un juez a favor' : ''));
+            tm.dateTime = lg.fecha;
+            cuerpo.appendChild(tm);
+            cuerpo.appendChild(el('p', 'res__texto', lg.texto));
+            var a = el('a', 'res__ver no-leer', 'Ver la actuación y sus documentos →');
+            a.href = '#' + idTarjeta(lg.it);
+            a.setAttribute('aria-label', 'Ver la actuación: ' + lg.it.titulo);
+            cuerpo.appendChild(a);
+            li.appendChild(cuerpo);
+            olR.appendChild(li);
+        });
+        resBox.appendChild(olR);
+    }
+
     /* ---------- La gestión mes a mes (#gestion) ----------
        Cada novedad es [fecha, texto, tipo, cantidad]: tipo enviado | respuesta | visita | avance | antecedente;
        cantidad solo en «enviado» cuando en ese paso salieron varios escritos. */
@@ -486,7 +550,9 @@
             resumenG.textContent = 'Desde ' + nombreMes(conGestion[0]).toLowerCase() + ', la Junta ha enviado ' + tot.enviado +
                 ' oficios, peticiones y escritos; las entidades han dado ' + tot.respuesta + ' respuestas o actuaciones; hubo ' +
                 tot.visita + ' visitas técnicas, reuniones y asambleas, y ' + tot.avance + ' avances más, en ' + items.length +
-                ' actuaciones. El mes con más movimiento fue ' + nombreMes(pico).toLowerCase() + ', con ' + totalMes(pico) + '.';
+                ' actuaciones. El mes con más movimiento fue ' + nombreMes(pico).toLowerCase() + ', con ' + totalMes(pico) + '.' +
+                (conteo.logros ? ' Resultados logrados: ' + conteo.logros + (conteo.jueces ? ', entre ellos ' +
+                    plural(conteo.jueces, 'decisión de un juez', 'decisiones de jueces') + ' a favor' : '') + '.' : '');
         }
 
         // Tabla por mes (siempre del más antiguo al más reciente)
@@ -801,6 +867,11 @@
                 'De las ' + conteo.total + ' actuaciones, ya se hicieron ' + conteo.hecho + '. Hay ' + conteo.tramite +
                     ' en trámite y ' + conteo.espera + ' esperando respuesta.'
             ];
+            var jueces = logros.filter(function (l) { return l.juez; });
+            if (jueces.length) {
+                partes.push('Decisiones de jueces a favor:');
+                jueces.forEach(function (l) { partes.push(l.texto); });
+            }
             var esp = items.filter(function (i) { return i.estado === 'espera'; })
                 .sort(function (a, b) { return a.fecha.localeCompare(b.fecha); });
             if (esp.length) {
@@ -841,6 +912,10 @@
                 'De las ' + conteo.total + ' actuaciones, ya se hicieron ' + conteo.hecho + ', hay ' + conteo.tramite +
                     ' en trámite y ' + conteo.espera + ' esperando respuesta.'
             ];
+            if (conteo.logros) {
+                partes.push('Resultados logrados: ' + conteo.logros + (conteo.jueces ? ', entre ellos ' +
+                    plural(conteo.jueces, 'decisión de un juez', 'decisiones de jueces') + ' a favor de la Junta y de la comunidad.' : '.'));
+            }
             var esp = items.filter(function (i) { return i.estado === 'espera'; })
                 .sort(function (a, b) { return a.fecha.localeCompare(b.fecha); });
             if (esp.length) {

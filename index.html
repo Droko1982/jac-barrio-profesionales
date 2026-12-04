@@ -327,6 +327,7 @@
                 </nav>
 
                 <p class="act-enviados fade-in"><span aria-hidden="true">📤</span> La Junta ha enviado <strong><span data-act-count="enviados">18</span> oficios, peticiones y escritos</strong> a las entidades y a los juzgados. <a href="#gestion" class="contact__link">Ver mes a mes →</a></p>
+                <p class="act-enviados act-logros fade-in"><span aria-hidden="true">🏆</span> Resultados: <strong><span data-act-count="logros">9</span> logros con soporte</strong>, entre ellos <strong><span data-act-count="jueces">3</span> decisiones de jueces a favor</strong> de la Junta y de la comunidad. <a href="#resultados" class="contact__link">Ver los resultados →</a></p>
 
                 <div class="act-toolbar fade-in">
                     <p class="act-toolbar__updated">Actualizado al <time data-act-updated datetime="2026-11-11">11 de noviembre de 2026</time></p>
@@ -362,9 +363,9 @@
 
                 <div class="jud" id="acciones-judiciales">
                     <h3 class="block__title fade-in">⚖️ Acciones ante los jueces</h3>
-                    <p class="jud__lead fade-in">Cuando las entidades no responden o no cumplen, la Junta acude a los jueces. Aquí están, con sus fechas, la acción popular y las tutelas que ya están en curso, y las acciones que vienen (<span data-jud-count>2</span> por ahora).</p>
+                    <p class="jud__lead fade-in">Cuando las entidades no responden o no cumplen, la Junta acude a los jueces. Primero están los casos que ya tienen una decisión a favor; después, los que siguen en curso y las acciones que vienen (<span data-jud-count>2</span> por ahora), con sus fechas.</p>
                     <div class="jud__lista" data-judicial>
-                        <p>Acción popular 2026-00180 (Calle 6 Norte): audiencia de pacto de cumplimiento el 4 de marzo de 2027. Tutelas presentadas el 20 de noviembre de 2026 y admitidas: 2026-00308, por la petición JAC-015 (predios y sede comunal), y 2026-00891, por la elección de ASOCOMUNAL; los fallos se esperan hacia el 4 de diciembre. Acción popular por el árbol y el guadual de la Carrera 16: presentada el 28 de noviembre y repartida el 30 de noviembre al Juzgado 1.º Administrativo Oral de Armenia. Próxima: tutela por el alumbrado de la Carrera 18A (2 de diciembre), si el operador no responde.</p>
+                        <p>Tutelas ganadas: 2026-00891 (ASOCOMUNAL), fallo a favor del 2 de diciembre de 2026, y 2026-00308 (predios y sede comunal, petición JAC-015), fallo a favor del 3 de diciembre: los jueces ordenaron responder de fondo en 48 horas. Acción popular 2026-00180 (Calle 6 Norte): medida cautelar decretada y audiencia de pacto de cumplimiento el 4 de marzo de 2027. Acción popular 2026-00283 (árbol y guadual de la Carrera 16): el 1 de diciembre el juzgado la envió al Tribunal Administrativo del Quindío, que es el competente. Próxima: tutela por el alumbrado de la Carrera 18A, si el operador no responde.</p>
                     </div>
                     <p class="act-mesames"><button type="button" class="act-btn" data-listen="#acciones-judiciales" hidden><span aria-hidden="true">🔊</span> Escuchar</button></p>
                 </div>
@@ -462,6 +463,16 @@
                 <p class="gestion__acciones fade-in">
                     <button type="button" class="act-btn" data-listen="#gestion-resumen" hidden><span aria-hidden="true">🔊</span> Escuchar el resumen</button>
                 </p>
+
+                <!-- Resultados logrados: se dibujan desde el campo «logros» de js/actuaciones.js -->
+                <div class="res fade-in" id="resultados">
+                    <h3 class="block__title"><span aria-hidden="true">🏆</span> Resultados logrados</h3>
+                    <p class="res__lead">Lo que ya se consiguió, con su fecha y su soporte, lo más reciente primero. <span aria-hidden="true" class="no-leer">⚖️</span> marca las decisiones de jueces a favor de la Junta y de la comunidad.</p>
+                    <div data-resultados>
+                        <p>Fallos de tutela a favor de la Junta el 2 de diciembre de 2026 (2026-00891, ASOCOMUNAL) y el 3 de diciembre de 2026 (2026-00308, predios y sede comunal); medida cautelar para la Calle 6 Norte (30 de julio de 2026); escombros del sismo retirados (11 de noviembre de 2026); correo de la Junta registrado como canal oficial (27 de octubre de 2026); Junta Directiva elegida, reconocida e inscrita (abril y junio de 2026).</p>
+                    </div>
+                    <p class="act-mesames"><button type="button" class="act-btn" data-listen="#resultados" hidden><span aria-hidden="true">🔊</span> Escuchar los resultados</button></p>
+                </div>
 
                 <div class="gestion__tabla-wrap fade-in">
                     <table class="gestion__tabla" id="gestion-tabla">
@@ -804,7 +815,7 @@
                         <div>
                             <span class="legal-data__badge">Rendición de cuentas</span>
                             <h3 id="informe-title" class="report__title">Informe General de Gestión</h3>
-                            <p class="report__cut">Corte al <time datetime="2026-11-11">11 de noviembre de 2026</time> · Junta Directiva reconocida mediante Resolución N° 282 de 2026</p>
+                            <p class="report__cut">Corte al <time datetime="2026-11-11">11 de noviembre de 2026</time>; gestiones y decisiones judiciales al <time datetime="2026-12-04">4 de diciembre de 2026</time> · Junta Directiva reconocida mediante Resolución N° 282 de 2026</p>
                         </div>
                         <button type="button" class="btn btn--ghost report__print" id="report-print">🖨️ Imprimir informe</button>
                     </header>
@@ -863,8 +874,17 @@
                                 <span class="status-badge status-badge--info">En trámite</span>
                                 <h4 class="report__item-title">Sede comunal</h4>
                             </div>
-                            <p>La Junta no tiene sede propia. Desde el 2 de julio de 2026 pidió a la Alcaldía un espacio: presupuesto participativo para una caseta comunal (JAC-003 y JAC-014) y el comodato de un predio del barrio (JAC-006 y JAC-015). Participación Ciudadana respondió que las iniciativas deben inscribirse en las jornadas de presupuesto participativo (SO-PSP-4889, 12 de noviembre); el 30 de noviembre la Junta presentó para 2027 dos proyectos: cámaras de videovigilancia y la fase 1 del salón comunal (JAC-021). Bienes y Suministros informó que los predios consultados no tienen matrícula inmobiliaria registrada (DB-PGA-2962). Como el JAC-015 no se respondió de fondo, la Junta presentó una acción de tutela el 20 de noviembre de 2026, que el juzgado admitió (radicado 2026-00308).</p>
-                            <span class="report__source">Soporte: oficios JAC-003, JAC-006, JAC-014, JAC-015 y JAC-021 de 2026; respuestas SO-PSP-2979, SO-PSP-4889, DB-PGA-2962 y DB-PGA-3531; tutela 2026-00308 del 20 de noviembre de 2026</span>
+                            <p>La Junta no tiene sede propia. Desde el 2 de julio de 2026 pidió a la Alcaldía un espacio: presupuesto participativo para una caseta comunal (JAC-003 y JAC-014) y el comodato de un predio del barrio (JAC-006 y JAC-015). Participación Ciudadana respondió que las iniciativas deben inscribirse en las jornadas de presupuesto participativo (SO-PSP-4889, 12 de noviembre); el 30 de noviembre la Junta presentó para 2027 dos proyectos: cámaras de videovigilancia y la fase 1 del salón comunal (JAC-021). Bienes y Suministros informó que los predios consultados no tienen matrícula inmobiliaria registrada (DB-PGA-2962). Como el JAC-015 no se respondió de fondo, la Junta presentó una acción de tutela el 20 de noviembre de 2026 y <strong>el 3 de diciembre el juez falló a favor de la Junta</strong>: ordenó al Municipio responder en 48 horas, una por una, las diez solicitudes (tutela 2026-00308). La Alcaldía también respondió que tramitará los dos proyectos para 2027, por $82,5 millones, que aún no están aprobados ni financiados (SO-PSP-5179, 2 de diciembre).</p>
+                            <span class="report__source">Soporte: oficios JAC-003, JAC-006, JAC-014, JAC-015 y JAC-021 de 2026; respuestas SO-PSP-2979, SO-PSP-4889, SO-PSP-5179, DB-PGA-2962 y DB-PGA-3531; fallo de tutela 266 del 3 de diciembre de 2026 (radicado 2026-00308)</span>
+                        </li>
+
+                        <li class="report__item">
+                            <div class="report__item-head">
+                                <span class="status-badge status-badge--good">Logrado</span>
+                                <h4 class="report__item-title">Decisiones de jueces a favor</h4>
+                            </div>
+                            <p>La Junta ganó dos tutelas: el 2 de diciembre de 2026, por la impugnación de la elección de ASOCOMUNAL (2026-00891), y el 3 de diciembre, por los predios y la sede comunal (2026-00308). En las dos, el juez ordenó responder de fondo en 48 horas. En la acción popular de la Calle 6 Norte, el juez decretó una medida cautelar y fijó la audiencia de pacto de cumplimiento para el 4 de marzo de 2027. <a href="#resultados" class="contact__link">Ver todos los resultados</a></p>
+                            <span class="report__source">Soporte: sentencia 294 del 2 de diciembre y fallo 266 del 3 de diciembre de 2026; acción popular 2026-00180</span>
                         </li>
 
                         <li class="report__item">

@@ -134,6 +134,7 @@
         .lista .m { display: block; color: var(--suave); font-size: 8pt; margin-top: 0.2mm; }
         .lista .r { display: block; font-size: 8pt; font-weight: 700; color: var(--ambar); margin-top: 0.2mm; }
         .lista .r.tarde { color: var(--rojo); }
+        .lista .g { font-weight: 800; color: var(--verde-osc); }
         .bloque--hecho { margin-top: 2.5mm; }
         .lista--2col { grid-template-columns: 1fr 1fr; column-gap: 6mm; }
         .lista--2col li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
@@ -197,7 +198,7 @@
                 <h1 class="cab__titulo">Así vamos</h1>
                 </div>
             </div>
-            <p class="cab__fecha">Actualizado al<strong data-act-updated>11 de noviembre de 2026</strong><b data-act-count="enviados">18</b> oficios y peticiones enviados</p>
+            <p class="cab__fecha">Actualizado al<strong data-act-updated>11 de noviembre de 2026</strong><b data-act-count="enviados">18</b> oficios y peticiones enviados<br>⚖️ <b data-act-count="jueces">3</b> decisiones de jueces a favor</p>
         </header>
 
         <section class="cuenta" aria-label="Resumen">
@@ -300,7 +301,18 @@
                     : sg && sg.fecha
                     ? 'Próximo paso, ' + F.corta(sg.fecha) + ': ' + (F.TIPO_SIG[sg.tipo] || 'acción').toLowerCase() + (sg.tipo === 'tutela' || sg.tipo === 'accion-popular' ? ' ante un juez si no hay respuesta.' : sg.tipo === 'fallo' ? ' de la tutela.' : '.')
                     : (it.pendiente ? 'Falta: ' + it.pendiente : 'Última novedad: ' + F.corta(u[0]) + '.');
-                lT.appendChild(li(it, [['m', nota]]));
+                var nodo = li(it, [['m', nota]]);
+                // Decisión de un juez a favor (campo «logros» con tipo «juez»): al comienzo de la misma línea,
+                // resaltada, para no ocupar un renglón más en la hoja.
+                var jz = (it.logros || []).filter(function (l) { return l[2] === 'juez'; }).pop();
+                if (jz) {
+                    var g = document.createElement('b');
+                    g.className = 'g';
+                    g.textContent = '⚖️ Juez a favor, ' + F.corta(jz[0]) + '. ';
+                    var m = nodo.querySelector('.m');
+                    m.insertBefore(g, m.firstChild);
+                }
+                lT.appendChild(nodo);
             });
             var lH = document.getElementById('c-hecho');
             hec.forEach(function (it) {
@@ -311,18 +323,27 @@
             // Se calcula por cantidad de texto (no por medidas en pantalla), así da igual en celular,
             // computador o impresión: los últimos asuntos pasan a la columna izquierda mientras
             // la derecha pese más.
+            // Renglones de un asunto: la fecha, más el título y cada nota, que empiezan en renglón propio
+            // (el título va en negrita y cabe menos texto por renglón).
+            function renglones(x) {
+                var n = 1;
+                [].forEach.call(x.querySelectorAll('div > span'), function (sp) {
+                    n += Math.ceil(sp.textContent.length / (sp.className === 't' ? 58 : 66));
+                });
+                return n;
+            }
             function peso(ol) {
                 var s = 0;
                 [].forEach.call(ol.children, function (x) {
                     var compacta = ol.classList.contains('lista--compacta');
-                    s += compacta ? 0.6 + Math.ceil(x.textContent.length / 48) * 0.9 : 1 + Math.ceil(x.textContent.length / 62);
+                    s += compacta ? 0.6 + Math.ceil(x.textContent.length / 48) * 0.9 : renglones(x);
                 });
                 return s;
             }
             var lT2 = document.getElementById('c-tramite2'), b2 = document.getElementById('c-tramite2-bloque');
             while (lT.children.length > 1) {
                 var izq = peso(lE) + peso(lH) + 3 + (lT2.children.length ? peso(lT2) + 1.5 : 0);
-                var ult = lT.lastElementChild, pu = 1 + Math.ceil(ult.textContent.length / 62);
+                var ult = lT.lastElementChild, pu = renglones(ult);
                 if (peso(lT) - izq <= pu + (lT2.children.length ? 0 : 1.5)) break;
                 b2.hidden = false;
                 lT2.insertBefore(ult, lT2.firstChild);

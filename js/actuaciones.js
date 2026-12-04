@@ -34,7 +34,7 @@
    ========================================================================== */
 
 window.JAC_DATOS = {
-    actualizado: '2026-11-30',
+    actualizado: '2026-12-04',
 
     /* Próxima Asamblea General.
        Al convocarla: estado 'convocada' y completa fecha (AAAA-MM-DD),
@@ -65,6 +65,7 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Respuesta y medidas de las autoridades.",
         "siguiente": [],
+        "logros": [],
         "fotos": [
             ["basuras-comercio-1.jpg", "Basuras regadas junto a un árbol, sobre la vía pública (22 may 2026)"],
             ["basuras-comercio-2.jpg", "Bolsas y residuos acumulados al pie de un árbol (22 may 2026)"],
@@ -78,16 +79,18 @@ window.JAC_DATOS = {
     {
         "estado": "espera",
         "fecha": "2026-11-30",
-        "numero": "",
+        "numero": "2026PQR9237",
         "titulo": "Retiro de ramas y césped cortado en el parque de la Carrera 15, entre las calles 5 y 6 Norte",
         "entidad": "EPA · Alcaldía de Armenia",
         "plazo": 15,
         "enviados": 2,
         "novedades": [
-            ["2026-11-30", "La Junta envió un derecho de petición con registro fotográfico, y luego un segundo correo que precisa la ubicación, para que se retiren los residuos, se limpie el parque y se informe quién lo hará y en qué fecha.", "enviado", 2]
+            ["2026-11-30", "La Junta envió un derecho de petición con registro fotográfico, y luego un segundo correo que precisa la ubicación, para que se retiren los residuos, se limpie el parque y se informe quién lo hará y en qué fecha.", "enviado", 2],
+            ["2026-12-01", "La EPA radicó la petición (2026PQR9237) y la asignó a su Subgerencia de Aseo, con 15 días para responder; la Alcaldía también la radicó (2026RE63969).", "respuesta"]
         ],
-        "pendiente": "Radicado, respuesta y limpieza del parque.",
+        "pendiente": "Respuesta de la EPA y limpieza del parque.",
         "siguiente": [],
+        "logros": [],
         "fotos": [],
         "documentos": []
     },
@@ -110,10 +113,12 @@ window.JAC_DATOS = {
             ["2026-11-06", "Tigo-UNE anunció una visita técnica a los dos puntos, todavía sin fecha.", "respuesta"],
             ["2026-11-13", "La Alcaldía trasladó la petición a Bienes y Suministros y a la Secretaría TIC.", "respuesta"],
             ["2026-11-17", "Claro respondió que reportó el caso a su área encargada, sin informar el resultado de una inspección ni la fecha de la visita.", "respuesta"],
-            ["2026-11-26", "La Junta le pidió a Tigo-UNE fijar la fecha de la visita técnica que anunció.", "enviado"]
+            ["2026-11-26", "La Junta le pidió a Tigo-UNE fijar la fecha de la visita técnica que anunció.", "enviado"],
+            ["2026-12-02", "Bienes y Suministros respondió (oficio DB-PGA-3707) que el tema no es de su competencia, porque los cables son de los operadores de telecomunicaciones y están en postes de EDEQ, y que el 19 de noviembre les trasladó la petición (oficio DB-PGA-3664).", "respuesta"]
         ],
         "pendiente": "Que las empresas de telecomunicaciones hagan la visita y retiren o suban los cables.",
         "siguiente": ["2026-12-07", "revision", "El 7 de diciembre la Junta revisará las respuestas; si el riesgo sigue, preparará una acción de tutela."],
+        "logros": [],
         "fotos": [
             ["cables-poste.jpg", "Cables sueltos y enredados en un poste del barrio (22 may 2026)"],
             ["cables-anden.jpg", "Cable suelto a baja altura sobre un andén (22 may 2026)"]
@@ -148,6 +153,7 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Acceso seguro a la cancha y la mesa de trabajo con Desarrollo Social (aún sin fecha).",
         "siguiente": [],
+        "logros": [],
         "fotos": [
             ["cancha-malla.jpg", "Malla dañada del predio de la cancha (enero de 2026)"],
             ["cancha-cerramiento.jpg", "Cerramiento del predio de la cancha visto desde el andén (22 may 2026)"],
@@ -166,9 +172,9 @@ window.JAC_DATOS = {
     {
         "estado": "tramite",
         "fecha": "2026-06-11",
-        "numero": "Acción popular · JAC-002-2026 · JAC-016-2026 · JAC-020-2026",
+        "numero": "Acción popular 2026-00283 · JAC-002-2026 · JAC-016-2026 · JAC-020-2026",
         "titulo": "Tala controlada de un árbol en riesgo de caída y manejo de un guadual en la Carrera 16 N.° 4N-39, frente al Restaurante Omedeto",
-        "entidad": "Juzgado 1.º Administrativo Oral de Armenia · Planeación · Gestión del Riesgo (OMGERD) · Secretaría de Gobierno · Procuraduría Provincial",
+        "entidad": "Tribunal Administrativo del Quindío · Juzgado 1.º Administrativo Oral de Armenia · Planeación · Gestión del Riesgo (OMGERD) · Secretaría de Gobierno · CRQ · Procuraduría Provincial",
         "plazo": 15,
         "enviados": 6,
         "novedades": [
@@ -182,10 +188,12 @@ window.JAC_DATOS = {
             ["2026-11-23", "La Junta pidió con urgencia que el manejo del guadual abra un paso peatonal seguro hacia la cancha de la Calle 5 Norte, que se informe la fecha de la tala y que, mientras tanto, se señalice y aísle la zona de riesgo (oficio JAC-020-2026, radicado 2026RE62029).", "enviado"],
             ["2026-11-27", "La Junta pidió a Planeación y a Gestión del Riesgo, con copia a la Procuraduría Provincial, fijar la fecha de la tala y confirmar si se hizo el manejo del guadual (radicado 2026RE63673).", "enviado", 2],
             ["2026-11-28", "La Junta presentó una acción popular, con solicitud de medida cautelar, para que se ejecuten la tala del árbol y el manejo del guadual y se abra un acceso seguro a la cancha.", "enviado"],
-            ["2026-11-30", "La Oficina Judicial repartió la acción popular al Juzgado 1.º Administrativo Oral de Armenia.", "respuesta"]
+            ["2026-11-30", "La Oficina Judicial repartió la acción popular al Juzgado 1.º Administrativo Oral de Armenia.", "respuesta"],
+            ["2026-12-01", "El Juzgado 1.º Administrativo Oral de Armenia (radicado 2026-00283) vinculó a la Corporación Autónoma Regional del Quindío (CRQ) y envió el expediente al Tribunal Administrativo del Quindío, que es el competente para decidir esta acción. No es un rechazo: la acción conserva su fecha de presentación.", "respuesta"]
         ],
-        "pendiente": "Que el juzgado admita la acción popular y decida la medida cautelar; que se ejecuten la tala del árbol y el manejo del guadual.",
-        "siguiente": ["2026-12-15", "revision", "Hacia el 15 de diciembre vence el plazo de la Alcaldía para responder el oficio JAC-020-2026. Mientras tanto, se espera que el juzgado admita la acción popular y decida la medida cautelar."],
+        "pendiente": "Que el Tribunal Administrativo del Quindío reciba el expediente, admita la acción popular y decida la medida cautelar; que se ejecuten la tala del árbol y el manejo del guadual.",
+        "siguiente": ["2026-12-15", "revision", "Hacia el 15 de diciembre vence el plazo de la Alcaldía para responder el oficio JAC-020-2026. Mientras tanto, se espera que el Tribunal Administrativo del Quindío admita la acción popular y decida la medida cautelar."],
+        "logros": [],
         "fotos": [
             ["arbol-casa.jpg", "El árbol inclinado sobre una vivienda y el cableado de la calle (23 jul 2026)"],
             ["arbol-guadual.jpg", "El árbol y el guadual junto a las casas y el alumbrado público (23 jul 2026)"],
@@ -205,7 +213,7 @@ window.JAC_DATOS = {
         "titulo": "Información sobre presupuesto participativo y postulación de dos proyectos: cámaras de seguridad y caseta comunal",
         "entidad": "Unidad de Participación Ciudadana · Secretaría de Desarrollo Social · Planeación Municipal · Secretaría TIC",
         "plazo": 0,
-        "enviados": 4,
+        "enviados": 5,
         "novedades": [
             ["2026-07-02", "Petición radicada.", "enviado"],
             ["2026-07-16", "La Unidad de Participación Ciudadana respondió (oficio SO-PSP-2979): las iniciativas de cámaras y caseta deben llevarse a las asambleas deliberativas del presupuesto participativo.", "respuesta"],
@@ -213,14 +221,18 @@ window.JAC_DATOS = {
             ["2026-11-12", "Participación Ciudadana respondió punto por punto (oficio SO-PSP-4889): para 2026 la Comuna 10 ya tiene priorizados el Salón Comunal Fundadores Bajo y la placa huella de la vereda Mesopotamia; las iniciativas del barrio deben inscribirse en las próximas jornadas deliberativas.", "respuesta"],
             ["2026-11-20", "La Secretaría de Desarrollo Social convocó la fase deliberativa del presupuesto participativo; la jornada de la Comuna 10 se programó para el 27 de noviembre en el CAM.", "respuesta"],
             ["2026-11-30", "La Junta presentó dos proyectos para el presupuesto participativo 2027: cámaras de videovigilancia comunitaria, fase 1 (cuatro puntos; valor estimado $56,1 millones), y salón comunal, fase 1: estudios, diseños y licencia (valor estimado $26,4 millones) (oficio JAC-021-2026).", "enviado"],
-            ["2026-11-30", "En un segundo correo, la Junta pidió el número de radicado, el acta y los resultados de la jornada del 27 de noviembre y el calendario de las fases siguientes.", "enviado"]
+            ["2026-11-30", "En un segundo correo, la Junta pidió el número de radicado, el acta y los resultados de la jornada del 27 de noviembre y el calendario de las fases siguientes.", "enviado"],
+            ["2026-12-02", "La Unidad de Participación Ciudadana respondió (oficio SO-PSP-5179): recibió las dos propuestas de la Junta, por $82,5 millones en total, y las tramitará para el presupuesto participativo 2027. Aclaró que recibirlas no significa que estén aprobadas ni financiadas: eso se define en la fase decisoria. La jornada deliberativa de la Comuna 10 fue el 27 de noviembre y ofreció copia del acta.", "respuesta"],
+            ["2026-12-04", "La Junta confirmó los valores de las dos propuestas ($82,5 millones en total) y pidió el acta de la jornada del 27 de noviembre, el cronograma de las fases siguientes y los requisitos para continuar.", "enviado"]
         ],
-        "pendiente": "Radicado y respuesta de la Alcaldía sobre los dos proyectos para 2027; presentarlos también a la Asamblea General.",
+        "pendiente": "Copia del acta del 27 de noviembre, fecha de la fase decisoria y decisión sobre los dos proyectos; presentarlos también a la Asamblea General.",
         "siguiente": [],
+        "logros": [],
         "fotos": [],
         "documentos": [
             ["JAC-003-2026-presupuesto-participativo.pdf", "Petición JAC-003-2026 (2 jul 2026)"],
-            ["JAC-014-2026-presupuesto-seguimiento.pdf", "Oficio JAC-014-2026 (22 oct 2026)"]
+            ["JAC-014-2026-presupuesto-seguimiento.pdf", "Oficio JAC-014-2026 (22 oct 2026)"],
+            ["presupuesto-SO-PSP-5179-respuesta.pdf", "Respuesta de la Alcaldía sobre los dos proyectos, SO-PSP-5179 (2 dic 2026)"]
         ]
     },
     {
@@ -240,15 +252,20 @@ window.JAC_DATOS = {
             ["2026-11-20", "La Junta presentó una acción de tutela contra el Municipio de Armenia por el derecho de petición (Tutela en Línea, recibo 4499947).", "enviado"],
             ["2026-11-20", "El Juzgado 3.º Penal Municipal para Adolescentes con Función de Control de Garantías de Armenia admitió la tutela (radicado 2026-00308), vinculó a Catastro y dio a las dependencias del Municipio un día para responder.", "respuesta"],
             ["2026-11-23", "La Junta pidió al juzgado corregir en su registro el nombre de quien presenta la tutela, porque el auto y la notificación mencionaban por error a otras personas.", "enviado"],
-            ["2026-11-24", "El juzgado aclaró que quien presenta la tutela es la Junta de Acción Comunal, por medio de su presidente.", "respuesta"]
+            ["2026-11-24", "El juzgado aclaró que quien presenta la tutela es la Junta de Acción Comunal, por medio de su presidente.", "respuesta"],
+            ["2026-12-03", "El juez falló a favor de la Junta (fallo de tutela 266): amparó el derecho de petición y ordenó al Municipio de Armenia responder en 48 horas, de fondo y una por una, las diez solicitudes del oficio JAC-015-2026. La respuesta puede ser positiva o negativa, pero debe estar sustentada.", "respuesta"]
         ],
-        "pendiente": "Fallo del juez de tutela y respuesta de fondo de la Alcaldía a las diez solicitudes del oficio JAC-015-2026.",
-        "siguiente": ["2026-12-04", "fallo", "El juez debe decidir la tutela dentro de los diez días hábiles siguientes a su presentación: alrededor del 4 de diciembre de 2026."],
+        "pendiente": "Que el Municipio cumpla el fallo y responda de fondo cada una de las diez solicitudes del oficio JAC-015-2026.",
+        "siguiente": ["2026-12-07", "revision", "El 7 de diciembre la Junta revisará si el Municipio respondió cada solicitud, como ordenó el juez. Si no cumple, puede pedirle al juzgado que haga cumplir el fallo."],
+        "logros": [
+            ["2026-12-03", "Fallo de tutela a favor de la Junta (tutela 2026-00308): el juez ordenó al Municipio responder en 48 horas, una por una, las diez solicitudes sobre los predios del barrio y la sede comunal.", "juez"]
+        ],
         "fotos": [],
         "documentos": [
             ["JAC-006-2026-predios-comodato.pdf", "Petición JAC-006-2026 (2 jul 2026)"],
             ["JAC-015-2026-predios-seguimiento.pdf", "Oficio JAC-015-2026 (22 oct 2026)"],
-            ["tutela-JAC-015-2026-11-20-derecho-de-peticion.pdf", "Acción de tutela por el derecho de petición (20 nov 2026)"]
+            ["tutela-JAC-015-2026-11-20-derecho-de-peticion.pdf", "Acción de tutela por el derecho de petición (20 nov 2026)"],
+            ["tutela-2026-00308-fallo-a-favor.pdf", "Fallo de tutela 266 a favor de la Junta, Juzgado 3.º Penal Municipal para Adolescentes (3 dic 2026)"]
         ]
     },
     {
@@ -274,6 +291,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Audiencia de pacto de cumplimiento el 4 de marzo de 2027 para acordar la reparación completa, con fechas.",
         "siguiente": ["2027-03-04", "audiencia", "Audiencia de pacto de cumplimiento en el Juzgado 3.º Administrativo de Armenia, a las 8:30 a. m., por videollamada."],
+        "logros": [
+            ["2026-07-30", "El juez decretó una medida cautelar sobre el tramo de la Calle 6 Norte mientras decide la acción popular (2026-00180).", "juez"]
+        ],
         "fotos": [
             ["calle6-hueco.jpg", "Hueco acordonado en la vía (22 dic 2025)"],
             ["calle6-tapa-1.jpg", "Pavimento hundido y roto alrededor de una tapa de alcantarillado (22 dic 2025)"],
@@ -305,6 +325,7 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Terminar la depuración del libro de afiliados (en espera) y convocar de nuevo la Asamblea (fecha por definir).",
         "siguiente": [],
+        "logros": [],
         "fotos": [],
         "documentos": [
             ["asamblea-2026-09-18-convocatoria.pdf", "Convocatoria a la Asamblea del 18 de septiembre de 2026"]
@@ -333,10 +354,14 @@ window.JAC_DATOS = {
             ["2026-11-23", "La Junta envió al juzgado un memorial para corregir un dato de identificación del representante legal y explicar que no existe otra tutela igual; el juzgado hizo la corrección ese mismo día.", "enviado"],
             ["2026-11-25", "La Gobernación del Quindío informó que trasladó el asunto a la Alcaldía de Armenia por competencia y que no le corresponde decidir la impugnación.", "respuesta"],
             ["2026-11-26", "La Unidad de Participación Ciudadana respondió (oficio SO-PSP-5103) que envió la demanda a la federación comunal el 27 de octubre, pero que no tiene acuse de recibo ni noticia de su trámite; sugirió pedir al Ministerio del Interior que certifique cuál federación es la competente.", "respuesta"],
-            ["2026-11-30", "La Junta pidió a la federación comunal confirmar si recibió la demanda de impugnación, qué comisión la conoce y en qué estado está.", "enviado"]
+            ["2026-11-30", "La Junta pidió a la federación comunal confirmar si recibió la demanda de impugnación, qué comisión la conoce y en qué estado está.", "enviado"],
+            ["2026-12-02", "El juez falló a favor de la Junta (sentencia 294, notificada el 3 de diciembre): tuteló el derecho de petición y ordenó a la Federación Municipal de Acción Comunal del Quindío responder de fondo, en 48 horas, la solicitud de la Junta del 2 de octubre. El fallo no decide sobre la elección impugnada.", "respuesta"]
         ],
-        "pendiente": "Fallo del juez de tutela; que la federación competente decida la impugnación y que la Unidad entregue el resultado de su verificación.",
-        "siguiente": ["2026-12-04", "fallo", "El juez debe decidir la tutela dentro de los diez días hábiles siguientes a su presentación: alrededor del 4 de diciembre de 2026."],
+        "pendiente": "Que la federación responda como ordenó el juez y que la federación competente decida la impugnación.",
+        "siguiente": ["2026-12-07", "revision", "El 7 de diciembre la Junta revisará si la federación respondió, como ordenó el juez. Si no cumple, puede pedirle al juzgado que haga cumplir el fallo."],
+        "logros": [
+            ["2026-12-02", "Fallo de tutela a favor de la Junta (tutela 2026-00891): el juez ordenó a la Federación Municipal de Acción Comunal del Quindío responder de fondo, en 48 horas, la solicitud de la Junta sobre la impugnación de la elección de ASOCOMUNAL.", "juez"]
+        ],
         "fotos": [],
         "documentos": [
             ["asocomunal-2026-07-22-solicitud-intervencion.pdf", "Solicitud de intervención (22 jul 2026)"],
@@ -357,10 +382,14 @@ window.JAC_DATOS = {
         "novedades": [
             ["2026-10-02", "Oficio radicado.", "enviado"],
             ["2026-10-27", "Participación Ciudadana confirmó que registró jaclosprofesionales@gmail.com como medio formal de notificaciones y respuestas (oficio SO-PSP-4707).", "respuesta"],
-            ["2026-11-30", "La Junta pidió a Participación Ciudadana, con copia a la Personería, que las comunicaciones del Municipio para la Junta le lleguen directamente y que le envíe las que no recibió desde octubre.", "enviado"]
+            ["2026-11-30", "La Junta pidió a Participación Ciudadana, con copia a la Personería, que las comunicaciones del Municipio para la Junta le lleguen directamente y que le envíe las que no recibió desde octubre.", "enviado"],
+            ["2026-12-02", "La Personería radicó la solicitud (2026PQR3908) y la asignó a su área de Derechos Humanos; la Alcaldía también la radicó (2026RE64008).", "respuesta"]
         ],
         "pendiente": "Respuesta a la solicitud del 30 de noviembre.",
         "siguiente": [],
+        "logros": [
+            ["2026-10-27", "La Alcaldía registró el correo de la Junta como canal oficial para notificaciones y respuestas (oficio SO-PSP-4707)."]
+        ],
         "fotos": [],
         "documentos": [
             ["JAC-011-2026-canal-oficial.pdf", "Oficio JAC-011-2026 (2 oct 2026)"]
@@ -379,7 +408,8 @@ window.JAC_DATOS = {
             ["2026-11-17", "La Secretaría de Infraestructura respondió (oficio SI-POI-3621, del 9 de noviembre) que trasladó la petición al operador del alumbrado público, I.S.M. S.A.S. (oficio SI-POI-3620).", "respuesta"]
         ],
         "pendiente": "Respuesta del operador del alumbrado público y visita técnica nocturna.",
-        "siguiente": ["2026-12-02", "tutela", "El 1 de diciembre vence el plazo del operador del alumbrado. La tutela ya está firmada: si no responde, la Junta la presentará desde el 2 de diciembre contra el Municipio y el operador."],
+        "siguiente": ["", "tutela", "La tutela ya está firmada. Antes de presentarla, la Junta está confirmando en qué fecha recibió el operador el traslado, para contar bien su plazo; si no responde a tiempo, la presentará contra el Municipio y el operador."],
+        "logros": [],
         "fotos": [],
         "documentos": [
             ["JAC-018-2026-alumbrado-carrera-18a.pdf", "Petición JAC-018-2026 (22 oct 2026)"]
@@ -400,6 +430,7 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Respuesta de fondo de la Secretaría de Infraestructura a las nueve peticiones y respuesta de Tránsito a los demás puntos.",
         "siguiente": ["2026-12-09", "revision", "El 9 de diciembre vence la prórroga que tomó la Secretaría de Infraestructura; ese día la Junta revisará si hay respuesta de fondo."],
+        "logros": [],
         "fotos": [],
         "documentos": [
             ["JAC-019-2026-calle-5-norte-seguridad-vial.pdf", "Derecho de petición JAC-019-2026 (23 oct 2026)"]
@@ -421,6 +452,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "",
         "siguiente": [],
+        "logros": [
+            ["2026-04-26", "Los vecinos eligieron la Junta Directiva para el periodo 2026–2030."]
+        ],
         "fotos": [],
         "documentos": [
             ["reorganizacion-2026-02-20-peticion-colectiva.pdf", "Texto de la petición colectiva (20 feb 2026), sin las firmas de los vecinos"]
@@ -440,6 +474,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "",
         "siguiente": [],
+        "logros": [
+            ["2026-06-23", "La Alcaldía reconoció e inscribió a la Junta Directiva elegida (Resolución 282)."]
+        ],
         "fotos": [],
         "documentos": []
     },
@@ -457,6 +494,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Presentar a la Asamblea el detalle de lo recibido.",
         "siguiente": [],
+        "logros": [
+            ["2026-10-07", "Quedó hecho el empalme con la administración saliente."]
+        ],
         "fotos": [],
         "documentos": []
     },
@@ -474,6 +514,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "Votarla en la Asamblea General.",
         "siguiente": [],
+        "logros": [
+            ["2026-10-07", "La reforma de estatutos (versión 4.0) quedó publicada en el portal para que todos los vecinos opinen."]
+        ],
         "fotos": [],
         "documentos": []
     },
@@ -492,6 +535,9 @@ window.JAC_DATOS = {
         ],
         "pendiente": "",
         "siguiente": [],
+        "logros": [
+            ["2026-11-11", "Se retiraron los escombros que dejó el sismo (verificado por la Junta)."]
+        ],
         "fotos": [
             ["jac010-basuras-1.jpg", "Antes: basuras acumuladas sobre un andén del barrio (21 sep 2026)"],
             ["jac010-basuras-2.jpg", "Antes: basuras y escombros junto a un lote del barrio (21 sep 2026)"],
@@ -518,6 +564,7 @@ window.JAC_DATOS = {
         ],
         "pendiente": "",
         "siguiente": [],
+        "logros": [],
         "fotos": [],
         "documentos": []
     }

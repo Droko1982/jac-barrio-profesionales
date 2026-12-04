@@ -28,6 +28,7 @@ Una fila por actuación. Columnas:
 | `fotos` | Opcional. Una por línea: `nombre.jpg \| descripción` (ver «Fotos») |
 | `documentos` | Opcional. Uno por línea: `nombre.pdf \| descripción` (ver «Documentos») |
 | `siguiente` | Opcional. El próximo paso anunciado, en una línea: `2026-11-18 [tutela]: Si no responden, la Junta presentará una tutela…`. Tipos: `tutela`, `accion-popular`, `audiencia`, `revision` y `fallo` (acción ya presentada: pasa a «En curso»). Sale en la tarjeta, en la cartelera y en «Acciones ante los jueces». Si una petición en espera tiene el plazo vencido y no trae `siguiente`, el portal anuncia una tutela sin fecha |
+| `logros` | Opcional. Resultados concretos ya conseguidos, con soporte, uno por línea: `2026-11-11: Se retiraron los escombros…`. Si es una decisión de un juez a favor (fallo, medida cautelar), con `[juez]`: `2026-12-03 [juez]: Fallo de tutela a favor de la Junta…`. Salen en la tarjeta, en «Acciones ante los jueces» (los casos con decisión a favor van primero) y en «Resultados logrados» (sección «La gestión mes a mes»). No poner como logro lo que aún no está aprobado o ejecutado |
 
 Cuando llegue una respuesta: agregue una línea en `novedades` y cambie el `estado`.
 

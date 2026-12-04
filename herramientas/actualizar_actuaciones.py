@@ -13,7 +13,7 @@ Uso:
         Igual que importar, pero desde una lista JSON con los mismos campos.
 
 Columnas de la hoja (fila 1):
-    estado | fecha | numero | titulo | entidad | plazo_dias | novedades | pendiente | enviados | fotos | documentos | siguiente
+    estado | fecha | numero | titulo | entidad | plazo_dias | novedades | pendiente | enviados | fotos | documentos | siguiente | logros
 
     estado      «Ya se hizo», «En trámite» o «Esperando respuesta»
                 (también vale: hecho, tramite, espera)
@@ -41,6 +41,10 @@ Columnas de la hoja (fila 1):
                 tipo: tutela, accion-popular, audiencia, revision o fallo (acción ya presentada). La fecha es la prevista
                 (puede faltar:  [tutela]: texto). Alimenta «Acciones ante los jueces».
                 Si la hoja no tiene esta columna, se conserva el que ya estaba publicado.
+    logros      opcional. Resultados concretos ya conseguidos, uno por línea:  AAAA-MM-DD: texto
+                Con [juez] si es una decisión de un juez a favor (fallo, medida cautelar):
+                  2026-12-03 [juez]: Fallo de tutela a favor de la Junta…
+                Alimentan «Resultados logrados». Si la hoja no tiene esta columna, se conservan.
 
 El script se niega a publicar si encuentra algo que parezca un teléfono o una cédula.
 Solo usa la biblioteca estándar de Python.
@@ -58,14 +62,17 @@ ARCHIVO_JS = RAIZ / "js" / "actuaciones.js"
 INICIO = "/* INICIO-ACTUACIONES */"
 FIN = "/* FIN-ACTUACIONES */"
 
-CAMPOS = ["estado", "fecha", "numero", "titulo", "entidad", "plazo", "enviados", "novedades", "pendiente", "siguiente", "fotos", "documentos"]
+CAMPOS = ["estado", "fecha", "numero", "titulo", "entidad", "plazo", "enviados", "novedades", "pendiente", "siguiente", "logros", "fotos", "documentos"]
 COLUMNAS = ["estado", "fecha", "numero", "titulo", "entidad", "plazo_dias", "novedades", "pendiente"]
 COLUMNA_FOTOS = "fotos"
 COLUMNA_DOCS = "documentos"
 LISTAS = (COLUMNA_FOTOS, COLUMNA_DOCS)  # columnas opcionales con «archivo | descripción»
 COLUMNA_ENVIADOS = "enviados"
 COLUMNA_SIGUIENTE = "siguiente"
-OPCIONALES = (COLUMNA_ENVIADOS,) + LISTAS + (COLUMNA_SIGUIENTE,)  # si faltan en la hoja, se conservan los valores publicados
+COLUMNA_LOGROS = "logros"
+OPCIONALES = (COLUMNA_ENVIADOS,) + LISTAS + (COLUMNA_SIGUIENTE, COLUMNA_LOGROS)  # si faltan en la hoja, se conservan los valores publicados
+TIPOS_LOGRO = {"juez": "juez", "fallo": "juez", "judicial": "juez"}
+RE_LOGRO = re.compile(r"^\s*([\d/-]+)\s*(?:\[\s*([^\]]+?)\s*\])?\s*[:|–-]\s*(.+)$")
 TIPOS_SIGUIENTE = {"tutela": "tutela", "accion-popular": "accion-popular", "acción popular": "accion-popular",
                    "accion popular": "accion-popular", "audiencia": "audiencia", "revision": "revision", "revisión": "revision", "fallo": "fallo"}
 RE_SIGUIENTE = re.compile(r"^\s*([\d/-]+)?\s*\[\s*([^\]]+?)\s*\]\s*:\s*(.+)$")
@@ -214,6 +221,25 @@ def normalizar(item, donde):
         sig = [sig[0], tipo, str(sig[2]).strip()]
         revisar_privacidad(sig[2], f"{donde} (siguiente)")
 
+    logros = item.get("logros") or []
+    if isinstance(logros, str):
+        lista = []
+        for linea in (l for l in logros.splitlines() if l.strip()):
+            m = RE_LOGRO.match(linea)
+            if not m:
+                raise ErrorDatos(f"{donde}: el logro «{linea.strip()}» debe ir como AAAA-MM-DD: texto  o  AAAA-MM-DD [juez]: texto")
+            lista.append([m.group(1), m.group(3), m.group(2) or ""])
+        logros = lista
+    limpios = []
+    for lg in logros:
+        tipo = str(lg[2] if len(lg) > 2 else "").strip().lower()
+        if tipo and tipo not in TIPOS_LOGRO:
+            raise ErrorDatos(f"{donde}: tipo de logro «{tipo}» no válido (deje vacío o use [juez])")
+        texto = str(lg[1]).strip()
+        revisar_privacidad(texto, f"{donde} (logros)")
+        limpios.append([leer_fecha(lg[0], donde), texto] + ([TIPOS_LOGRO[tipo]] if tipo else []))
+    limpios.sort(key=lambda lg: lg[0])
+
     limpio = {
         "estado": estado,
         "fecha": leer_fecha(item.get("fecha"), donde),
@@ -225,6 +251,7 @@ def normalizar(item, donde):
         "novedades": novedades or [[leer_fecha(item.get("fecha"), donde), "Radicado."]],
         "pendiente": str(item.get("pendiente", "") or "").strip(),
         "siguiente": sig,
+        "logros": limpios,
         "fotos": fotos,
         "documentos": documentos,
     }
@@ -258,7 +285,7 @@ def formatear(items):
     for it in items:
         lineas = []
         for k in CAMPOS:
-            if k in ("novedades",) + LISTAS:
+            if k in ("novedades", COLUMNA_LOGROS) + LISTAS:
                 if not it.get(k):
                     lineas.append(f'        "{k}": []')
                     continue
@@ -340,6 +367,11 @@ def linea_siguiente(s):
     return (f"{s[0]} " if s[0] else "") + f"[{s[1]}]: {s[2]}"
 
 
+def linea_logro(lg):
+    """[fecha, texto(, juez)] → «AAAA-MM-DD [juez]: texto»."""
+    return f"{lg[0]}" + (f" [{lg[2]}]" if len(lg) > 2 and lg[2] else "") + f": {lg[1]}"
+
+
 def exportar_csv(ruta):
     items = leer_js()
     with open(ruta, "w", encoding="utf-8-sig", newline="") as f:
@@ -351,7 +383,8 @@ def exportar_csv(ruta):
                 it["plazo"], "\n".join(linea_novedad(n) for n in it["novedades"]), it["pendiente"],
                 it.get(COLUMNA_ENVIADOS, 0),
             ] + ["\n".join(f"{a} | {d}" for a, d in it.get(c, [])) for c in LISTAS]
-              + [linea_siguiente(it.get(COLUMNA_SIGUIENTE))])
+              + [linea_siguiente(it.get(COLUMNA_SIGUIENTE)),
+                 "\n".join(linea_logro(lg) for lg in it.get(COLUMNA_LOGROS, []))])
     print(f"OK: {len(items)} actuaciones exportadas a {ruta}")
 
 
