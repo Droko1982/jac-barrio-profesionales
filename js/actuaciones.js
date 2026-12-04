@@ -86,7 +86,7 @@ window.JAC_DATOS = {
         "enviados": 2,
         "novedades": [
             ["2026-11-30", "La Junta envió un derecho de petición con registro fotográfico, y luego un segundo correo que precisa la ubicación, para que se retiren los residuos, se limpie el parque y se informe quién lo hará y en qué fecha.", "enviado", 2],
-            ["2026-12-01", "La EPA radicó la petición (2026PQR9237) y la asignó a su Subgerencia de Aseo, con 15 días para responder; la Alcaldía también la radicó (2026RE63969).", "respuesta"]
+            ["2026-12-01", "La EPA radicó la petición (radicado 2026RE7939, PQR 2026PQR9237) y la asignó a su Subgerencia de Aseo, con 15 días para responder; la Alcaldía también la radicó (2026RE63969).", "respuesta"]
         ],
         "pendiente": "Respuesta de la EPA y limpieza del parque.",
         "siguiente": [],
@@ -151,7 +151,7 @@ window.JAC_DATOS = {
             ["2026-07-02", "Bienes y Suministros: no encontró documento que formalice el cerramiento y, sin matrícula inmobiliaria, no puede determinar con certeza la titularidad del lote; queda atento a la mesa de trabajo (oficio DB-PGA-1849).", "respuesta"],
             ["2026-11-28", "La Junta le pidió a Infraestructura, con copia a Planeación y a Bienes, identificar las puertas del cerramiento y el documento de entrega de sus llaves, y definir una forma legal y segura de entrar a la cancha (radicado 2026RE63734). La acción popular del árbol y el guadual también pide abrir ese acceso.", "enviado"]
         ],
-        "pendiente": "Acceso seguro a la cancha y la mesa de trabajo con Desarrollo Social (aún sin fecha).",
+        "pendiente": "Que el Municipio cumpla el fallo 266 (mantenimiento y mesa de trabajo) y dé un acceso seguro.",
         "siguiente": [],
         "logros": [],
         "fotos": [
@@ -191,7 +191,7 @@ window.JAC_DATOS = {
             ["2026-11-30", "La Oficina Judicial repartió la acción popular al Juzgado 1.º Administrativo Oral de Armenia.", "respuesta"],
             ["2026-12-01", "El Juzgado 1.º Administrativo Oral de Armenia (radicado 2026-00283) vinculó a la Corporación Autónoma Regional del Quindío (CRQ) y envió el expediente al Tribunal Administrativo del Quindío, que es el competente para decidir esta acción. No es un rechazo: la acción conserva su fecha de presentación.", "respuesta"]
         ],
-        "pendiente": "Que el Tribunal Administrativo del Quindío reciba el expediente, admita la acción popular y decida la medida cautelar; que se ejecuten la tala del árbol y el manejo del guadual.",
+        "pendiente": "El árbol sigue sin talarse (verificado por la Junta el 4 de diciembre). Falta que el Tribunal Administrativo del Quindío reciba el expediente, admita la acción popular y decida la medida cautelar, y que se ejecuten la tala del árbol y el manejo del guadual.",
         "siguiente": ["2026-12-15", "revision", "Hacia el 15 de diciembre vence el plazo de la Alcaldía para responder el oficio JAC-020-2026. Mientras tanto, se espera que el Tribunal Administrativo del Quindío admita la acción popular y decida la medida cautelar."],
         "logros": [],
         "fotos": [
