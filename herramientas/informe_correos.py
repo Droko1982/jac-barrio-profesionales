@@ -4,17 +4,19 @@ Uso: python -I herramientas/informe_correos.py . "Informe.docx"
 Luego el PDF se saca desde Word (Archivo › Guardar como › PDF).
 
 Qué incluye (pedido de la Presidencia, 4 dic 2026):
-- Solo los correos y escritos que la Junta envió desde su correo oficial (desde el 22 de mayo de 2026, primer
-  correo) y las respuestas que recibió cada uno, en orden de fecha.
+- Una LÍNEA DE TIEMPO: cada correo o escrito que la Junta envió desde su correo oficial (desde el 22 de mayo de
+  2026, primer correo) y cada respuesta que recibió, cada uno en su fecha, de lo más antiguo a lo más reciente.
 - No incluye lo anterior a los correos (reorganización de la Junta, antecedentes) ni lo que no muestra avance
   (memoriales para corregir errores de los juzgados, avisos internos).
-- Colores: verde = ganado o resuelto · amarillo = pendiente · rojo = esperando respuesta.
-- Lo último que se informa: los dos proyectos (cámaras y caseta), en trámite en el presupuesto participativo 2027.
-  La Alcaldía los recibió (SO-PSP-5179) y aclaró que recibirlos no es aprobarlos: no publicarlos como aprobados
-  hasta que haya acta u oficio de la fase decisoria.
+- Colores (línea vertical de cada punto): verde = ganado o resuelto · amarillo = pendiente · rojo = esperando
+  respuesta. Es el estado de HOY del envío al que pertenece el punto.
+- Los dos proyectos (cámaras y caseta) están en trámite: la Alcaldía los recibió (SO-PSP-5179) y aclaró que
+  recibirlos no es aprobarlos. No publicarlos como aprobados sin acta u oficio de la fase decisoria.
+- Cierre (pedido de la Presidencia): hay mucho más trabajo que hacer; los resultados hablarán por sí solos.
+- Protección de datos: solo entidades y cargos; sin nombres de particulares, cédulas, teléfonos ni firmas.
 
-Los textos salen de los mismos hechos que publica la página (js/actuaciones.js), sin datos personales.
-Al cambiar una actuación, actualizar también FILAS.
+Los textos salen de los mismos hechos que publica la página (js/actuaciones.js).
+Al cambiar una actuación, actualizar también FILAS (una fila por envío; sus respuestas van dentro).
 """
 import datetime as dt
 import sys
@@ -133,16 +135,28 @@ FILAS = [
                             "(acción popular 2026-00180).", "juez"],
          ], estado="amarillo",
          como="En curso. Audiencia de pacto de cumplimiento: 4 mar 2027, 8:30 a. m."),
-    dict(fecha="2026-07-22", n=3, tema="Elección de ASOCOMUNAL Comuna 10",
-         envio="Tres escritos (22 y 25 de julio): intervención en el proceso electoral por posibles "
-               "irregularidades, información y copias (oficio JAC-007-2026) y acompañamiento urgente "
-               "(oficio JAC-008-2026).",
-         a="Unidad de Participación Ciudadana, Desarrollo Social, ASOCOMUNAL y Personería",
+    dict(fecha="2026-07-22", n=1, tema="Elección de ASOCOMUNAL Comuna 10",
+         envio="Solicitud a la Alcaldía para intervenir en el proceso electoral de ASOCOMUNAL, antes de la "
+               "elección, por posibles irregularidades.",
+         a="Unidad de Participación Ciudadana y Desarrollo Social, con copia a la Personería",
          respuestas=[
              ["2026-08-26", "La Unidad respondió que aún no encontraba elementos suficientes para declarar viciado "
                             "el proceso y que seguía verificando ocho puntos (oficio SO-PSP-3919)."],
          ], estado="amarillo",
          como="La Junta impugnó la elección (10 ago)."),
+    dict(fecha="2026-07-25", n=2, tema="Elección de ASOCOMUNAL Comuna 10",
+         envio="Derecho de petición de información y copias a ASOCOMUNAL y a su Tribunal de Garantías (oficio "
+               "JAC-007-2026) y solicitud de acompañamiento urgente de la Alcaldía en la jornada electoral "
+               "(oficio JAC-008-2026).",
+         a="ASOCOMUNAL Comuna 10, Unidad de Participación Ciudadana y Desarrollo Social",
+         respuestas=[], estado="amarillo",
+         como="Siguió con la impugnación (10 ago) y la tutela, que ganó (2 dic)."),
+    dict(fecha="2026-07-26", n=1, tema="Elección de ASOCOMUNAL Comuna 10",
+         envio="El día de la elección, constancia por escrito de las irregularidades observadas en la jornada y "
+               "reiteración de la solicitud de intervención, que seguía sin respuesta (oficio JAC-007-2026).",
+         a="Secretaría de Desarrollo Social y Alcaldía",
+         respuestas=[], estado="amarillo",
+         como="Siguió con la impugnación (10 ago) y la tutela, que ganó (2 dic)."),
     dict(fecha="2026-08-10", n=1, tema="Elección de ASOCOMUNAL Comuna 10",
          envio="Demanda de impugnación de la elección de dignatarios de ASOCOMUNAL del 26 de julio.",
          a="Alcaldía, Desarrollo Social, Unidad de Participación Ciudadana y Gobernación del Quindío",
@@ -365,11 +379,11 @@ FILAS = [
          como="Enviado el 4 dic."),
 ]
 
-PROYECTOS = ("La Alcaldía recibió los dos proyectos de la Junta, las cámaras de videovigilancia comunitaria y el "
-             "salón comunal (la caseta), por $82,5 millones, y los tramitará en el presupuesto participativo 2027 "
-             "(oficio SO-PSP-5179). Todavía no están aprobados: eso se decide en la fase decisoria. El 4 de "
-             "diciembre la Junta pidió el acta de la jornada del 27 de noviembre, el cronograma y el techo de la "
-             "Comuna 10.")
+CIERRE = ("Los dos proyectos de la Junta, las cámaras de videovigilancia y la caseta comunal, están en trámite "
+          "en el presupuesto participativo 2027. Faltan respuestas de fondo de varias entidades, que se cumplan los "
+          "dos fallos de tutela y que los jueces decidan las dos acciones populares. La Junta seguirá pidiendo, "
+          "insistiendo y haciendo seguimiento a cada solicitud, con los documentos a la vista de todos en la página "
+          "de la Junta.")
 
 # ---------------- Colores ----------------
 COLOR = {  # franja, fondo suave, letra
@@ -397,17 +411,6 @@ n_escritos = sum(x["n"] for x in FILAS)
 n_respuestas = sum(len(x["respuestas"]) for x in FILAS)
 cuenta = {k: sum(1 for x in FILAS if x["estado"] == k) for k in COLOR}
 jueces = [r for x in FILAS for r in x["respuestas"] if len(r) > 2 and r[2] == "juez"]
-
-LOGROS = [  # en orden de fecha; solo lo conseguido, con soporte
-    ("2026-07-30", "Medida cautelar a favor de la comunidad para la Calle 6 Norte (acción popular 2026-00180).", True),
-    ("2026-10-07", "Empalme hecho con la administración saliente.", False),
-    ("2026-10-27", "La Alcaldía registró el correo de la Junta como canal oficial (oficio SO-PSP-4707).", False),
-    ("2026-11-11", "Retirados los escombros que dejó el sismo.", False),
-    ("2026-12-02", "Tutela ganada: el juez ordenó a la federación comunal responder sobre la elección de ASOCOMUNAL "
-                   "(sentencia 294).", True),
-    ("2026-12-03", "Tutela ganada: el juez ordenó al Municipio responder las diez solicitudes sobre los predios y la "
-                   "sede comunal (fallo 266).", True),
-]
 
 # ---------------- Documento ----------------
 doc = Document()
@@ -478,11 +481,11 @@ def fila_sin_corte(fila, encabezado=False):
         trPr.append(OxmlElement("w:tblHeader"))
 
 
-def tabla(cols_cm, encabezados=None, color_enc="233657", borde="C9CED6"):
+def tabla(cols_cm, encabezados=None, color_enc="233657", borde="C9CED6", val="single"):
     t = doc.add_table(rows=0, cols=len(cols_cm))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False
-    bordes(t, borde)
+    bordes(t, borde, val)
     margenes_celda(t)
     lay = OxmlElement("w:tblLayout")
     lay.set(qn("w:type"), "fixed")
@@ -502,6 +505,19 @@ def tabla(cols_cm, encabezados=None, color_enc="233657", borde="C9CED6"):
             r.font.size = Pt(11)
             r.font.color.rgb = BLANCO
     return t
+
+
+def borde_celda(celda, color="D5DAE1", lados=("bottom",), val="dotted", sz=6):
+    tcPr = celda._tc.get_or_add_tcPr()
+    b = OxmlElement("w:tcBorders")
+    for lado in lados:
+        e = OxmlElement(f"w:{lado}")
+        e.set(qn("w:val"), val)
+        e.set(qn("w:sz"), str(sz))
+        e.set(qn("w:space"), "0")
+        e.set(qn("w:color"), color)
+        b.append(e)
+    tcPr.append(b)
 
 
 def nueva_fila(t, cols_cm, sin_corte=True):
@@ -607,10 +623,10 @@ escribir(c1, "Comuna 10 · Armenia, Quindío · Junta Directiva 2026–2030", si
 linea_divisoria()
 
 parrafo(f"Lo que la Junta pidió por correo y lo que le respondieron. Corte: {larga(CORTE)}.", bold=True, after=6)
-parrafo(f"Aquí están, en orden de fecha, los correos y escritos que la Junta envió desde su correo oficial "
-        f"(jaclosprofesionales@gmail.com), desde el primero, el {larga(FILAS[0]['fecha'])}, y lo que respondió "
-        f"cada entidad o cada juez. Cada fila tiene un color que dice cómo va hoy. Los documentos se pueden "
-        f"consultar en la página de la Junta: jaclosprofesionales.com.", after=8)
+parrafo(f"Esta es la línea de tiempo de la gestión de la Junta: cada correo o escrito que envió desde su correo "
+        f"oficial (jaclosprofesionales@gmail.com), desde el primero, el {larga(FILAS[0]['fecha'])}, y cada "
+        f"respuesta que recibió de las entidades o de los jueces, en la fecha en que ocurrió. Los documentos se "
+        f"pueden consultar en la página de la Junta: jaclosprofesionales.com.", after=8)
 
 # ---------------- Código de colores ----------------
 doc.add_heading("Código de colores", level=1)
@@ -628,7 +644,7 @@ for k in ("verde", "amarillo", "rojo"):
 doc.add_heading("En resumen", level=1)
 cifras = [
     (n_escritos, "correos y escritos enviados por la Junta", "F3F5F9", AZUL),
-    (n_respuestas, "respuestas y actuaciones recibidas", "F3F5F9", AZUL),
+    (n_respuestas, "respuestas y decisiones recibidas", "F3F5F9", AZUL),
     (cuenta["verde"], "ganados o resueltos", COLOR["verde"][1], COLOR["verde"][2]),
     (cuenta["amarillo"], "pendientes", COLOR["amarillo"][1], COLOR["amarillo"][2]),
     (cuenta["rojo"], "esperando respuesta", COLOR["rojo"][1], COLOR["rojo"][2]),
@@ -640,90 +656,95 @@ for c, (num, txt, fondo, color) in zip(fila.cells, cifras):
     sombrear(c, fondo)
     escribir(c, str(num), bold=True, size=24, color=color).alignment = WD_ALIGN_PARAGRAPH.CENTER
     escribir(c, txt, size=10, color=GRIS, nuevo=True).alignment = WD_ALIGN_PARAGRAPH.CENTER
-parrafo(f"Los colores verde, amarillo y rojo cuentan los {len(FILAS)} envíos de la línea de tiempo.", size=10,
-        color=GRIS, after=8)
-
-parrafo("Lo que ya se logró", bold=True, size=13, color=AZUL, after=4)
-cols = [0.5, 2.6, ANCHO - 3.1]
-t = tabla(cols)
-for fecha, texto, juez in LOGROS:
-    fila = nueva_fila(t, cols)
-    sombrear(fila.cells[0], COLOR["verde"][0])
-    escribir(fila.cells[1], corta(fecha), bold=True)
-    if juez:
-        p = escribir(fila.cells[2], "Juez a favor: ", bold=True, color=COLOR["verde"][2])
-        r = p.add_run(texto)
-        r.font.size = Pt(11)
-    else:
-        escribir(fila.cells[2], texto)
-parrafo(after=2)
+parrafo(f"Los colores cuentan los {len(FILAS)} envíos de la línea de tiempo (algunos llevan dos escritos el "
+        f"mismo día). {len(jueces)} decisiones de jueces fueron a favor de la Junta.", size=10, color=GRIS,
+        after=4)
 
 # ---------------- Línea de tiempo ----------------
-doc.add_heading("Línea de tiempo: correos de la Junta y respuestas", level=1)
-parrafo("De lo más antiguo a lo más reciente. La franja de la izquierda tiene el color de cómo va cada envío.",
-        size=11, color=GRIS, after=6)
+# Un punto por cada envío y por cada respuesta, en su fecha. La línea vertical de color es el estado de HOY
+# del envío al que pertenece el punto; el último punto de cada envío dice «Hoy: …».
+EVENTOS = []
+for k, x in enumerate(FILAS):
+    EVENTOS.append(dict(fecha=x["fecha"], orden=(k, 0), tipo="envio", fila=x, texto=x["envio"]))
+    for i, r in enumerate(x["respuestas"], 1):
+        tipo = "juez" if len(r) > 2 and r[2] == "juez" else "respuesta"
+        EVENTOS.append(dict(fecha=r[0], orden=(k, i), tipo=tipo, fila=x, texto=r[1]))
+EVENTOS.sort(key=lambda e: (e["fecha"], e["orden"]))
+ULTIMO = {}
+for i, e in enumerate(EVENTOS):
+    ULTIMO[id(e["fila"])] = i
+assert len(EVENTOS) == len(FILAS) + n_respuestas
+assert all(a["fecha"] <= b["fecha"] for a, b in zip(EVENTOS, EVENTOS[1:]))
 
-cols = [0.45, 2.15, 5.55, 6.35, ANCHO - 14.5]
-t = tabla(cols, ["", "Fecha", "Lo que envió la Junta", "Lo que respondieron", "Cómo va"])
+doc.add_heading("Línea de tiempo", level=1)
+parrafo("De lo más antiguo a lo más reciente. Cada punto es un correo de la Junta o una respuesta que recibió. "
+        "La línea de color de la izquierda dice cómo va hoy ese asunto.", size=11, color=GRIS, after=6)
+
+ETIQUETA = {
+    "envio": ("LA JUNTA ENVIÓ", AZUL),
+    "respuesta": ("RESPONDIERON", GRIS),
+    "juez": ("DECISIÓN DEL JUEZ, A FAVOR DE LA JUNTA", COLOR["verde"][2]),
+}
+cols = [2.2, 0.5, ANCHO - 2.7]
+t = tabla(cols, borde="FFFFFF", val="nil")
 mes_actual = None
-for x in FILAS:
-    mes = x["fecha"][:7]
-    if mes != mes_actual:
-        mes_actual = mes
+for i, e in enumerate(EVENTOS):
+    x = e["fila"]
+    d = f(e["fecha"])
+    if e["fecha"][:7] != mes_actual:
+        mes_actual = e["fecha"][:7]
         fm = nueva_fila(t, cols)
         celda = unir(fm)
         sombrear(celda, "E8ECF3")
-        d = f(x["fecha"])
         escribir(celda, f"{MESES_L[d.month - 1].capitalize()} de {d.year}", bold=True, size=12, color=AZUL)
-        fm._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
-        # que el título del mes no quede solo al pie de la página
         celda.paragraphs[0].paragraph_format.keep_with_next = True
 
-    # Las filas largas pueden seguir en la página siguiente (el encabezado se repite); las cortas, no.
-    fila = nueva_fila(t, cols, sin_corte=len(x["respuestas"]) <= 3)
-    c_franja, c_fecha, c_envio, c_resp, c_como = fila.cells
+    fila = nueva_fila(t, cols)
+    c_fecha, c_linea, c_txt = fila.cells
     franja, suave, letra = COLOR[x["estado"]]
-    sombrear(c_franja, franja)
-    escribir(c_fecha, corta(x["fecha"]), bold=True, size=11)
-    if x["n"] > 1:
-        escribir(c_fecha, f"{x['n']} escritos", size=9, color=GRIS, nuevo=True)
+    sombrear(c_linea, franja)
+    borde_celda(c_fecha)
+    borde_celda(c_txt)
 
-    escribir(c_envio, x["tema"], bold=True, size=11, color=AZUL)
-    escribir(c_envio, x["envio"], size=10.5, nuevo=True)
-    escribir(c_envio, "A: " + x["a"], size=9.5, color=GRIS, italic=True, nuevo=True)
+    p = escribir(c_fecha, f"{d.day} {MESES[d.month - 1]}", bold=True, size=12, color=AZUL)
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 
-    if x["respuestas"]:
-        for i, r in enumerate(x["respuestas"]):
-            juez = len(r) > 2 and r[2] == "juez"
-            p = escribir(c_resp, corta(r[0]) + ": ", bold=True, size=10.5, nuevo=i > 0, after=2,
-                         color=COLOR["verde"][2] if juez else None)
-            run = p.add_run(r[1])
-            run.font.size = Pt(10.5)
-            if juez:
-                run.bold = True
-                run.font.color.rgb = COLOR["verde"][2]
+    etiqueta, color_et = ETIQUETA[e["tipo"]]
+    p = escribir(c_txt, etiqueta, bold=True, size=9, color=color_et, after=1)
+    r = p.add_run("  ·  " + x["tema"])
+    r.bold = True
+    r.font.size = Pt(10.5)
+    if e["tipo"] == "envio":
+        texto = e["texto"] + (f" ({x['n']} escritos.)" if x["n"] > 1 else "")
+        escribir(c_txt, texto, size=11, nuevo=True, after=1)
+        escribir(c_txt, "A: " + x["a"], size=9.5, color=GRIS, italic=True, nuevo=True, after=1)
+    elif e["tipo"] == "juez":
+        escribir(c_txt, e["texto"], bold=True, size=11, color=COLOR["verde"][2], nuevo=True, after=1)
     else:
-        escribir(c_resp, "Todavía sin respuesta.", italic=True, size=10.5, color=COLOR["rojo"][2])
+        escribir(c_txt, e["texto"], size=11, nuevo=True, after=1)
 
-    sombrear(c_como, suave)
-    escribir(c_como, NOMBRE[x["estado"]], bold=True, size=11, color=letra, after=2)
-    if x["como"]:
-        escribir(c_como, x["como"], size=10, nuevo=True)
+    if ULTIMO[id(x)] == i:  # el último punto de este envío: cómo va hoy
+        p = escribir(c_txt, f"Hoy: {NOMBRE[x['estado']]}.", bold=True, size=10, color=letra, nuevo=True, after=2)
+        if x["como"]:
+            r = p.add_run(" " + x["como"])
+            r.font.size = Pt(10)
+    if i == len(EVENTOS) - 1:  # el último punto va en la misma página que el cierre
+        for celda in fila.cells:
+            for par in celda.paragraphs:
+                par.paragraph_format.keep_with_next = True
 
-# ---------------- Lo último: los dos proyectos (en trámite, amarillo) ----------------
+# ---------------- Cierre ----------------
 parrafo(after=0).paragraph_format.keep_with_next = True
 cols = [ANCHO]
-t = tabla(cols, borde=COLOR["amarillo"][0])
+t = tabla(cols, borde="233657")
 fila = nueva_fila(t, cols)
 c = fila.cells[0]
-sombrear(c, COLOR["amarillo"][1])
-escribir(c, f"LO ÚLTIMO · {larga(CORTE).upper()} · EN TRÁMITE (AMARILLO)", bold=True, size=11,
-         color=COLOR["amarillo"][2], after=2)
-escribir(c, "Cámaras y caseta: los dos proyectos de la Junta están en trámite", bold=True, size=17, color=AZUL,
-         nuevo=True, after=3)
-escribir(c, PROYECTOS, size=12, nuevo=True, after=3)
-escribir(c, "La Junta seguirá pendiente de cada paso hasta que las cámaras y la caseta sean una realidad para "
-            "el barrio.", size=12, bold=True, nuevo=True)
+sombrear(c, "233657")
+ORO = RGBColor(0xE3, 0xC2, 0x59)
+escribir(c, f"HASTA AQUÍ, {larga(CORTE).upper()}", bold=True, size=10, color=ORO, after=2)
+escribir(c, "Hay mucho más trabajo que hacer", bold=True, size=19, color=BLANCO, nuevo=True, after=4)
+escribir(c, CIERRE, size=12, color=BLANCO, nuevo=True, after=6)
+escribir(c, "Los resultados hablarán por sí solos.", bold=True, size=16, color=ORO, nuevo=True, after=2)
 
 p_firma = parrafo("Mauricio Rodríguez Herrera", bold=True, after=0)
 p_firma.paragraph_format.space_before = Pt(10)

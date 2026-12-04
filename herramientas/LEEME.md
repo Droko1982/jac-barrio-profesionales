@@ -110,11 +110,13 @@ python -I herramientas/reporte_comunidad.py . "Informe de gestión a la comunida
 Después se abre en Word y se guarda también como PDF. Requiere `pip install python-docx`.
 O pedírselo a Claude: *«actualiza el informe de gestión para la comunidad»*.
 
-**Informe «Correos y respuestas»** (el que la Presidencia entrega desde el 4 dic 2026): solo los correos y
-escritos que la Junta envió desde su correo oficial y lo que respondió cada entidad o juez, en orden de fecha,
-con el código de colores (verde = ganado o resuelto, amarillo = pendiente, rojo = esperando respuesta) y, al
-final, lo último que se informa. Las filas están escritas a mano en `FILAS`, dentro del script: al llegar un
-correo nuevo o una respuesta, agregar o completar la fila y su color.
+**Informe «Correos y respuestas»** (el que la Presidencia entrega desde el 4 dic 2026): una línea de tiempo
+con cada correo o escrito que la Junta envió desde su correo oficial y cada respuesta que recibió de una entidad
+o un juez, cada uno en su fecha. La línea vertical lleva el código de colores (verde = ganado o resuelto,
+amarillo = pendiente, rojo = esperando respuesta) y el último punto de cada envío dice cómo va hoy. Cierra con
+«Hay mucho más trabajo que hacer… Los resultados hablarán por sí solos». Las filas están escritas a mano en
+`FILAS`, dentro del script (una por envío, con sus respuestas): al llegar un correo nuevo o una respuesta,
+agregar o completar la fila y su color. Sin nombres de particulares, cédulas, teléfonos ni firmas.
 
 ```
 python -I herramientas/informe_correos.py . "Informe - Correos y respuestas.docx"

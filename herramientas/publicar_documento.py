@@ -7,6 +7,7 @@ Tacha de verdad (borra el texto y los pixeles, no solo los tapa):
   - correos personales (se conservan los institucionales y el de la Junta),
   - direcciones de residencias particulares listadas en PARTICULARES,
   - códigos de validación / ID de firma (con ellos se baja el original sin tachar),
+  - los nombres en las líneas «Proyectó: / Elaboró: / Revisó: / Aprobó:» de los oficios (quién los redactó),
   - las firmas, códigos QR, zonas y nombres que se indiquen a mano
     (--quitar / --zona / --texto).
 Además borra metadatos, adjuntos y texto oculto.
@@ -89,6 +90,25 @@ def rects_de(page, cadena):
     return res
 
 
+REDACTORES = re.compile(r'^\s*(proyect[oó]|elabor[oó]|revis[oó]|aprob[oó])\s*:', re.I)
+
+
+def rects_redactores(page):
+    """Rectángulo del nombre que sigue a «Proyectó:», «Elaboró:», «Revisó:» o «Aprobó:» en cada línea."""
+    out = []
+    for b in page.get_text('rawdict')['blocks']:
+        for ln in b.get('lines', []):
+            chars = [c for sp in ln['spans'] for c in sp['chars']]
+            m = REDACTORES.match(''.join(c['c'] for c in chars))
+            resto = [c for c in chars[m.end():] if not c['c'].isspace()] if m else []
+            if resto:
+                r = fitz.Rect(resto[0]['bbox'])
+                for c in resto[1:]:
+                    r |= fitz.Rect(c['bbox'])
+                out.append(r)
+    return out
+
+
 def analizar(entrada, vista):
     doc = fitz.open(entrada)
     vista = Path(vista)
@@ -136,6 +156,9 @@ def publicar(entrada, salida, quitar, zonas, vista, textos=(), comprimir=False, 
             for r in rects_de(page, s) if s in encontrados else page.search_for(s):
                 page.add_redact_annot(r, fill=GRIS)
                 total += 1
+        for r in rects_redactores(page):
+            page.add_redact_annot(r, fill=GRIS)
+            total += 1
         for q in quitar:
             partes = q.split(':')
             p, i = int(partes[0]), int(partes[1])

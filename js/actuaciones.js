@@ -338,11 +338,12 @@ window.JAC_DATOS = {
         "titulo": "Elección de dignatarios de ASOCOMUNAL Comuna 10: la Junta la impugnó y pide que se decida",
         "entidad": "Juzgado 9.º Civil Municipal de Armenia · Unidad de Participación Ciudadana · Federación Comunal · Gobernación del Quindío",
         "plazo": 0,
-        "enviados": 10,
+        "enviados": 11,
         "novedades": [
             ["2026-07-22", "La Junta pidió a la Unidad de Participación Ciudadana intervenir en el proceso electoral de ASOCOMUNAL Comuna 10 antes de la elección, por posibles irregularidades.", "enviado"],
             ["2026-07-25", "La Junta pidió información y copias a ASOCOMUNAL y a su Tribunal de Garantías (JAC-007-2026) y acompañamiento urgente a la Unidad (JAC-008-2026).", "enviado", 2],
             ["2026-07-26", "ASOCOMUNAL Comuna 10 realizó la elección de sus dignatarios 2026–2030.", "avance"],
+            ["2026-07-26", "Ese mismo día, la Junta dejó constancia por escrito de las irregularidades que observó en la jornada electoral y reiteró a la Alcaldía la solicitud de intervención, que seguía sin respuesta (JAC-007-2026).", "enviado"],
             ["2026-08-10", "La Junta presentó una demanda de impugnación contra esa elección.", "enviado"],
             ["2026-08-26", "La Unidad respondió que aún no encontraba elementos suficientes para declarar viciado el proceso y que seguía verificando ocho puntos (oficio SO-PSP-3919).", "respuesta"],
             ["2026-09-07", "La Unidad envió la demanda a la Federación Comunal del Quindío y anunció que no inscribirá a los dignatarios mientras haya vicios sin subsanar (oficio SO-PSP-4029).", "respuesta"],
