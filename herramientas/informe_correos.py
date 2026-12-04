@@ -9,7 +9,9 @@ Qué incluye (pedido de la Presidencia, 4 dic 2026):
 - No incluye lo anterior a los correos (reorganización de la Junta, antecedentes) ni lo que no muestra avance
   (memoriales para corregir errores de los juzgados, avisos internos).
 - Colores: verde = ganado o resuelto · amarillo = pendiente · rojo = esperando respuesta.
-- Lo último que se informa: la aprobación de los dos proyectos (cámaras y caseta).
+- Lo último que se informa: los dos proyectos (cámaras y caseta), en trámite en el presupuesto participativo 2027.
+  La Alcaldía los recibió (SO-PSP-5179) y aclaró que recibirlos no es aprobarlos: no publicarlos como aprobados
+  hasta que haya acta u oficio de la fase decisoria.
 
 Los textos salen de los mismos hechos que publica la página (js/actuaciones.js), sin datos personales.
 Al cambiar una actuación, actualizar también FILAS.
@@ -112,8 +114,8 @@ FILAS = [
          respuestas=[
              ["2026-07-16", "La Unidad respondió (oficio SO-PSP-2979): las iniciativas deben llevarse a las "
                             "asambleas deliberativas del presupuesto participativo."],
-         ], estado="verde",
-         como="La Junta siguió esa ruta y los dos proyectos quedaron aprobados (4 dic)."),
+         ], estado="amarillo",
+         como="La Junta siguió esa ruta: el 30 nov presentó los dos proyectos, que están en trámite."),
     dict(fecha="2026-07-02", n=1, tema="Predios del barrio y sede comunal",
          envio="Derecho de petición sobre la titularidad de dos predios del barrio y el comodato de uno de ellos "
                "para una sede comunal (oficio JAC-006-2026).",
@@ -350,21 +352,24 @@ FILAS = [
          a="Desarrollo Social, Unidad de Participación Ciudadana y Alcaldía",
          respuestas=[
              ["2026-12-02", "La Unidad respondió (oficio SO-PSP-5179): recibió las dos propuestas, por $82,5 millones "
-                            "en total, y las tramitó para el presupuesto participativo 2027."],
-         ], estado="verde",
-         como="Aprobados (4 dic)."),
+                            "en total, y las tramitará para el presupuesto participativo 2027. Aclaró que recibirlas "
+                            "no es aprobarlas: eso se decide en la fase decisoria."],
+         ], estado="amarillo",
+         como="En trámite: falta la fase decisoria."),
     dict(fecha="2026-12-04", n=1, tema="Presupuesto participativo: cámaras y caseta",
          envio="La Junta confirmó los valores de los dos proyectos ($82,5 millones en total) y pidió el acta de la "
-               "jornada del 27 de noviembre y el cronograma de las fases siguientes.",
+               "jornada del 27 de noviembre, el cronograma de las fases siguientes, la confirmación de los "
+               "radicados y el techo de la Comuna 10 para 2027.",
          a="Unidad de Participación Ciudadana, con copia a Desarrollo Social",
-         respuestas=[
-             ["2026-12-04", "Los dos proyectos quedaron aprobados (información de la Presidencia)."],
-         ], estado="verde",
-         como="Aprobados."),
+         respuestas=[], estado="rojo",
+         como="Enviado el 4 dic."),
 ]
 
-APROBACION = ("Los dos proyectos de la Junta quedaron aprobados para el presupuesto participativo 2027: "
-              "las cámaras de videovigilancia comunitaria para el barrio y el salón comunal (la caseta).")
+PROYECTOS = ("La Alcaldía recibió los dos proyectos de la Junta, las cámaras de videovigilancia comunitaria y el "
+             "salón comunal (la caseta), por $82,5 millones, y los tramitará en el presupuesto participativo 2027 "
+             "(oficio SO-PSP-5179). Todavía no están aprobados: eso se decide en la fase decisoria. El 4 de "
+             "diciembre la Junta pidió el acta de la jornada del 27 de noviembre, el cronograma y el techo de la "
+             "Comuna 10.")
 
 # ---------------- Colores ----------------
 COLOR = {  # franja, fondo suave, letra
@@ -393,7 +398,7 @@ n_respuestas = sum(len(x["respuestas"]) for x in FILAS)
 cuenta = {k: sum(1 for x in FILAS if x["estado"] == k) for k in COLOR}
 jueces = [r for x in FILAS for r in x["respuestas"] if len(r) > 2 and r[2] == "juez"]
 
-LOGROS = [  # en orden de fecha; el último es la aprobación
+LOGROS = [  # en orden de fecha; solo lo conseguido, con soporte
     ("2026-07-30", "Medida cautelar a favor de la comunidad para la Calle 6 Norte (acción popular 2026-00180).", True),
     ("2026-10-07", "Empalme hecho con la administración saliente.", False),
     ("2026-10-27", "La Alcaldía registró el correo de la Junta como canal oficial (oficio SO-PSP-4707).", False),
@@ -402,8 +407,6 @@ LOGROS = [  # en orden de fecha; el último es la aprobación
                    "(sentencia 294).", True),
     ("2026-12-03", "Tutela ganada: el juez ordenó al Municipio responder las diez solicitudes sobre los predios y la "
                    "sede comunal (fallo 266).", True),
-    ("2026-12-04", "Aprobados los dos proyectos de la Junta: cámaras de videovigilancia y salón comunal (caseta).",
-     False),
 ]
 
 # ---------------- Documento ----------------
@@ -652,7 +655,7 @@ for fecha, texto, juez in LOGROS:
         r = p.add_run(texto)
         r.font.size = Pt(11)
     else:
-        escribir(fila.cells[2], texto, bold=fecha == "2026-12-04")
+        escribir(fila.cells[2], texto)
 parrafo(after=2)
 
 # ---------------- Línea de tiempo ----------------
@@ -707,18 +710,20 @@ for x in FILAS:
     if x["como"]:
         escribir(c_como, x["como"], size=10, nuevo=True)
 
-# ---------------- Lo último: la aprobación ----------------
+# ---------------- Lo último: los dos proyectos (en trámite, amarillo) ----------------
 parrafo(after=0).paragraph_format.keep_with_next = True
 cols = [ANCHO]
-t = tabla(cols, borde="2E7D32")
+t = tabla(cols, borde=COLOR["amarillo"][0])
 fila = nueva_fila(t, cols)
 c = fila.cells[0]
-sombrear(c, "2E7D32")
-escribir(c, f"LO ÚLTIMO · {larga(CORTE).upper()}", bold=True, size=11, color=BLANCO, after=2)
-escribir(c, "¡Aprobados los dos proyectos de la Junta!", bold=True, size=18, color=BLANCO, nuevo=True, after=3)
-escribir(c, APROBACION, size=12.5, color=BLANCO, nuevo=True, after=3)
+sombrear(c, COLOR["amarillo"][1])
+escribir(c, f"LO ÚLTIMO · {larga(CORTE).upper()} · EN TRÁMITE (AMARILLO)", bold=True, size=11,
+         color=COLOR["amarillo"][2], after=2)
+escribir(c, "Cámaras y caseta: los dos proyectos de la Junta están en trámite", bold=True, size=17, color=AZUL,
+         nuevo=True, after=3)
+escribir(c, PROYECTOS, size=12, nuevo=True, after=3)
 escribir(c, "La Junta seguirá pendiente de cada paso hasta que las cámaras y la caseta sean una realidad para "
-            "el barrio.", size=12, color=BLANCO, nuevo=True)
+            "el barrio.", size=12, bold=True, nuevo=True)
 
 p_firma = parrafo("Mauricio Rodríguez Herrera", bold=True, after=0)
 p_firma.paragraph_format.space_before = Pt(10)
