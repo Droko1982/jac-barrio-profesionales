@@ -25,6 +25,27 @@ spec = importlib.util.spec_from_file_location("aa", raiz / "herramientas" / "act
 aa = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aa)
 items = aa.leer_js()
+
+
+def en_papel(txt):
+    """En la página web «este portal» se entiende; impreso, se nombra la página de la Junta."""
+    if not isinstance(txt, str):
+        return txt
+    for a, b in (("en este portal", "en la página de la Junta"), ("En este portal", "En la página de la Junta"),
+                 ("en el portal", "en la página de la Junta")):
+        txt = txt.replace(a, b)
+    return txt
+
+
+def recorrer(x):
+    if isinstance(x, list):
+        return [recorrer(v) for v in x]
+    if isinstance(x, dict):
+        return {k: recorrer(v) for k, v in x.items()}
+    return en_papel(x)
+
+
+items = recorrer(items)
 texto_js = (raiz / "js" / "actuaciones.js").read_text(encoding="utf-8")
 import re
 corte = re.search(r"actualizado:\s*'(\d{4}-\d{2}-\d{2})'", texto_js).group(1)

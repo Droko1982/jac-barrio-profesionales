@@ -191,7 +191,7 @@ window.JAC_DATOS = {
             ["2026-11-30", "La Oficina Judicial repartió la acción popular al Juzgado 1.º Administrativo Oral de Armenia.", "respuesta"],
             ["2026-12-01", "El Juzgado 1.º Administrativo Oral de Armenia (radicado 2026-00283) vinculó a la Corporación Autónoma Regional del Quindío (CRQ) y envió el expediente al Tribunal Administrativo del Quindío, que es el competente para decidir esta acción. No es un rechazo: la acción conserva su fecha de presentación.", "respuesta"]
         ],
-        "pendiente": "El árbol sigue sin talarse (verificado por la Junta el 4 de diciembre). Falta que el Tribunal Administrativo del Quindío reciba el expediente, admita la acción popular y decida la medida cautelar, y que se ejecuten la tala del árbol y el manejo del guadual.",
+        "pendiente": "La tala del árbol, que sigue en pie (verificado por la Junta el 4 de diciembre), y el manejo del guadual; y que el Tribunal Administrativo del Quindío reciba el expediente, admita la acción popular y decida la medida cautelar.",
         "siguiente": ["2026-12-15", "revision", "Hacia el 15 de diciembre vence el plazo de la Alcaldía para responder el oficio JAC-020-2026. Mientras tanto, se espera que el Tribunal Administrativo del Quindío admita la acción popular y decida la medida cautelar."],
         "logros": [],
         "fotos": [
