@@ -216,3 +216,29 @@ Tipos: `ingreso` (dinero propio que entra), `prestamo` (dinero prestado a la Jun
 lo que sale, lo que queda en caja y lo que se debe. Guarde los recibos: se presentan a la
 Asamblea y cualquier afiliado puede pedir verlos. Revise también el resumen «Cuentas de la
 Junta» del Informe General en `index.html` si cambian las cifras.
+
+
+## Procesos, correos e informe (desde el 24 de diciembre de 2026)
+
+La página muestra cada tema como un **proceso**: una tarjeta que se abre y enseña, en orden de fechas, lo que
+envió la Junta (a la izquierda) y lo que le respondieron (a la derecha). Para eso cada actuación tiene cuatro
+columnas más en la hoja (todas opcionales; si faltan, se conserva lo publicado):
+
+| Columna | Para qué sirve | Ejemplo |
+|---|---|---|
+| `clave` | Nombre fijo del proceso; arma el enlace directo `jaclosprofesionales.com/#proceso-<clave>` | `arbol-carrera-16` |
+| `nombre` | Nombre corto, como lo diría un vecino. Es el que sale en la cartelera | El árbol en riesgo de la Carrera 16 |
+| `hoy` | Cómo va hoy, en una o dos frases sencillas. La primera frase sale en la cartelera | El árbol sigue en pie… |
+| `correos` | Correos del proceso en el archivo de la Junta | `6 enviados / 19 recibidos` |
+
+**Contar los correos por proceso.** Descargar la hoja «Índice» del «00 ÍNDICE DE CORREOS» (Drive de la Junta)
+como CSV y ejecutar `python -I herramientas/contar_correos.py indice.csv`. El CSV no se guarda en el
+repositorio. Las cifras se copian a la columna `correos` y al bloque `correo` de `js/actuaciones.js`.
+
+**Informe en línea de tiempo (Word y PDF).** `python herramientas/informe_correos.py . "Informe.docx"`.
+Hasta el 4 de diciembre las filas están escritas a mano; lo posterior sale solo de `js/actuaciones.js`
+(cada paso `[enviado]` es un envío y lo que sigue son sus respuestas). Para actualizarlo basta con actualizar
+las actuaciones y cambiar `CORTE` en el script.
+
+**Cartelera.** Usa `nombre` y la primera frase de `hoy`. Después de cada cambio, comprobar que sigue cabiendo
+en una hoja A4 (imprimir a PDF).

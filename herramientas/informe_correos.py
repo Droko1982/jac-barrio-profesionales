@@ -10,6 +10,9 @@ Qué incluye (pedido de la Presidencia, 4 dic 2026):
   (memoriales para corregir errores de los juzgados, avisos internos).
 - Colores (línea vertical de cada punto): verde = ganado o resuelto · amarillo = pendiente · rojo = esperando
   respuesta. Es el estado de HOY del envío al que pertenece el punto.
+- Hasta el 4 dic 2026 las filas están escritas a mano (FILAS). Lo posterior se toma solo de js/actuaciones.js:
+  cada paso «enviado» es un envío y los pasos que siguen son sus respuestas. Para actualizar el informe basta
+  actualizar la página y cambiar CORTE. «Hoy: …» va una vez por proceso, en su último punto.
 - Los dos proyectos (cámaras y caseta) están en trámite: la Alcaldía los recibió (SO-PSP-5179) y aclaró que
   recibirlos no es aprobarlos. No publicarlos como aprobados sin acta u oficio de la fase decisoria.
 - Cierre (pedido de la Presidencia): hay mucho más trabajo que hacer; los resultados hablarán por sí solos.
@@ -32,7 +35,8 @@ from docx.shared import Cm, Pt, RGBColor
 sys.stdout.reconfigure(encoding="utf-8")
 raiz = Path(sys.argv[1])
 salida = Path(sys.argv[2])
-CORTE = "2026-12-04"
+CORTE = "2026-12-24"
+CORTE_A_MANO = "2026-12-04"  # hasta aquí, FILAS se escribió a mano; lo posterior sale de js/actuaciones.js
 
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 MESES_L = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
@@ -379,9 +383,67 @@ FILAS = [
          como="Enviado el 4 dic."),
 ]
 
+# ---------------- Lo posterior al corte a mano sale de la página (js/actuaciones.js) ----------------
+# Cada fila queda unida a su PROCESO (el mismo de la página): toma su nombre sencillo, su color de hoy y su
+# «cómo va hoy». Después del corte a mano, cada paso «enviado» de un proceso es un envío nuevo, y los pasos
+# siguientes (respuestas, reuniones, novedades) quedan dentro de ese envío.
+import json
+
+PROCESO_DE = {
+    "Acceso a la cancha": "predio-cancha",
+    "Alumbrado público de la Carrera 18A": "alumbrado-carrera-18a",
+    "Basuras en la vía pública": "basuras-comercios",
+    "Cables sueltos y a baja altura": "cables-sueltos",
+    "Calle 5 Norte: seguridad vial": "calle-5-norte",
+    "Calle 6 Norte entre carreras 16 y 17": "calle-6-norte",
+    "Calle 6 Norte: reductores de velocidad": "calle-6-norte",
+    "Correo oficial de la Junta": "correo-oficial",
+    "Elección de ASOCOMUNAL Comuna 10": "asocomunal",
+    "Empalme con la administración saliente": "empalme",
+    "Escombros del sismo y basuras": "escombros-sismo",
+    "Parque de la Carrera 15": "parque-carrera-15",
+    "Predio de la cancha (Calle 5 Norte con Carrera 16)": "predio-cancha",
+    "Predios del barrio y sede comunal": "predios-sede-comunal",
+    "Presupuesto participativo: cámaras y caseta": "camaras-y-caseta",
+    "Árbol en riesgo de caída y guadual (Carrera 16 N.° 4N-39)": "arbol-carrera-16",
+    "Árbol en riesgo de caída y guadual": "arbol-carrera-16",
+    "Árbol en riesgo, guadual y acceso a la cancha": "arbol-carrera-16",
+}
+COLOR_DE = {"hecho": "verde", "tramite": "amarillo", "espera": "rojo"}
+NO_VAN = ("corrección que pidió",)  # memoriales para corregir datos: no muestran avance
+
+_js = (raiz / "js" / "actuaciones.js").read_text(encoding="utf-8")
+_a, _b = _js.find("/* INICIO-ACTUACIONES */"), _js.find("/* FIN-ACTUACIONES */")
+PROCESOS = {p["clave"]: p for p in json.loads(_js[_a + len("/* INICIO-ACTUACIONES */"):_b])}
+
+for x in FILAS:
+    x["clave"] = PROCESO_DE[x["tema"]]
+# Respuestas de junio a la petición de basuras, que faltaban en la lista a mano
+_bas = next(x for x in FILAS if x["clave"] == "basuras-comercios")
+_bas["respuestas"] = [[n[0], n[1]] for n in PROCESOS["basuras-comercios"]["novedades"]
+                      if len(n) > 2 and n[2] == "respuesta" and n[0] <= CORTE_A_MANO]
+
+for clave, p in PROCESOS.items():
+    actual = next((x for x in reversed(FILAS) if x["clave"] == clave), None)
+    for n in sorted((n for n in p["novedades"] if n[0] > CORTE_A_MANO), key=lambda n: n[0]):
+        tipo = n[2] if len(n) > 2 else "avance"
+        if any(s in n[1] for s in NO_VAN):
+            continue
+        if tipo == "enviado":
+            actual = dict(fecha=n[0], n=n[3] if len(n) > 3 else 1, tema=p["nombre"], envio=n[1], a=p["entidad"],
+                          respuestas=[], estado="amarillo", como="", clave=clave)
+            FILAS.append(actual)
+        elif actual is not None:
+            actual["respuestas"].append([n[0], n[1]] + ({"visita": ["visita"], "avance": ["novedad"]}.get(tipo, [])))
+FILAS.sort(key=lambda x: x["fecha"])
+for x in FILAS:
+    p = PROCESOS[x["clave"]]
+    x["tema"], x["estado"] = p["nombre"], COLOR_DE[p["estado"]]
+
 CIERRE = ("Los dos proyectos de la Junta, las cámaras de videovigilancia y la caseta comunal, están en trámite "
-          "en el presupuesto participativo 2027. Faltan respuestas de fondo de varias entidades, que se cumplan los "
-          "dos fallos de tutela y que los jueces decidan las dos acciones populares. La Junta seguirá pidiendo, "
+          "en el presupuesto participativo 2027: falta la votación de la fase decisoria, que aún no tiene fecha. "
+          "Faltan respuestas de fondo de varias entidades, que se cumplan los dos fallos de tutela y que los jueces "
+          "decidan las tutelas de los cables y del árbol y las dos acciones populares. La Junta seguirá pidiendo, "
           "insistiendo y haciendo seguimiento a cada solicitud, con los documentos a la vista de todos en la página "
           "de la Junta.")
 
@@ -667,23 +729,26 @@ EVENTOS = []
 for k, x in enumerate(FILAS):
     EVENTOS.append(dict(fecha=x["fecha"], orden=(k, 0), tipo="envio", fila=x, texto=x["envio"]))
     for i, r in enumerate(x["respuestas"], 1):
-        tipo = "juez" if len(r) > 2 and r[2] == "juez" else "respuesta"
+        tipo = r[2] if len(r) > 2 and r[2] in ("juez", "visita", "novedad") else "respuesta"
         EVENTOS.append(dict(fecha=r[0], orden=(k, i), tipo=tipo, fila=x, texto=r[1]))
 EVENTOS.sort(key=lambda e: (e["fecha"], e["orden"]))
-ULTIMO = {}
+ULTIMO = {}  # último punto de cada PROCESO: ahí se dice cómo va hoy
 for i, e in enumerate(EVENTOS):
-    ULTIMO[id(e["fila"])] = i
+    ULTIMO[e["fila"]["clave"]] = i
 assert len(EVENTOS) == len(FILAS) + n_respuestas
 assert all(a["fecha"] <= b["fecha"] for a, b in zip(EVENTOS, EVENTOS[1:]))
 
 doc.add_heading("Línea de tiempo", level=1)
-parrafo("De lo más antiguo a lo más reciente. Cada punto es un correo de la Junta o una respuesta que recibió. "
-        "La línea de color de la izquierda dice cómo va hoy ese asunto.", size=11, color=GRIS, after=6)
+parrafo("De lo más antiguo a lo más reciente. Cada punto es un correo de la Junta o una respuesta que recibió, "
+        "con el nombre de su proceso. La línea de color de la izquierda dice cómo va hoy ese proceso, y en su "
+        "último punto se explica en qué quedó.", size=11, color=GRIS, after=6)
 
 ETIQUETA = {
     "envio": ("LA JUNTA ENVIÓ", AZUL),
     "respuesta": ("RESPONDIERON", GRIS),
     "juez": ("DECISIÓN DEL JUEZ, A FAVOR DE LA JUNTA", COLOR["verde"][2]),
+    "visita": ("REUNIÓN", GRIS),
+    "novedad": ("NOVEDAD", GRIS),
 }
 cols = [2.2, 0.5, ANCHO - 2.7]
 t = tabla(cols, borde="FFFFFF", val="nil")
@@ -723,10 +788,11 @@ for i, e in enumerate(EVENTOS):
     else:
         escribir(c_txt, e["texto"], size=11, nuevo=True, after=1)
 
-    if ULTIMO[id(x)] == i:  # el último punto de este envío: cómo va hoy
+    if ULTIMO[x["clave"]] == i:  # el último punto de este proceso: cómo va hoy
         p = escribir(c_txt, f"Hoy: {NOMBRE[x['estado']]}.", bold=True, size=10, color=letra, nuevo=True, after=2)
-        if x["como"]:
-            r = p.add_run(" " + x["como"])
+        como = PROCESOS[x["clave"]].get("hoy") or x["como"]
+        if como:
+            r = p.add_run(" " + como)
             r.font.size = Pt(10)
     if i == len(EVENTOS) - 1:  # el último punto va en la misma página que el cierre
         for celda in fila.cells:

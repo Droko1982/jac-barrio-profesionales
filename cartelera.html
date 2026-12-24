@@ -246,8 +246,8 @@
         </footer>
     </main>
 
-    <script src="js/actuaciones.js"></script>
-    <script src="js/tablero.js"></script>
+    <script src="js/actuaciones.js?v=20261224"></script>
+    <script src="js/tablero.js?v=20261224"></script>
     <script>
         (function () {
             var D = window.JAC_DATOS, F = window.JAC_FECHAS;
@@ -265,7 +265,8 @@
                 var num = (it.numero || '').split(' · ');
                 if (num.length > 2) num = [num[0], num[num.length - 1]];
                 num = num.join(' · ');
-                tt.textContent = it.titulo + (num && !sinNumero ? ' (' + num + ')' : '');
+                // En papel va el nombre corto del proceso; el número queda en la página web.
+                tt.textContent = it.nombre || (it.titulo + (num && !sinNumero ? ' (' + num + ')' : ''));
                 d.appendChild(tt);
                 (extra || []).forEach(function (e) {
                     var s = document.createElement('span');
@@ -280,6 +281,8 @@
             function ultima(it) { return it.novedades[it.novedades.length - 1]; }
 
             var items = D.actuaciones;
+            // En la cartelera va solo la primera frase de «cómo va hoy», para que todo quepa en una hoja.
+            var CORTA_HOY = true;
             var esp = items.filter(function (i) { return i.estado === 'espera'; })
                 .sort(function (a, b) { return a.fecha.localeCompare(b.fecha); });
             var tra = items.filter(function (i) { return i.estado === 'tramite'; })
@@ -306,6 +309,8 @@
                     : sg && sg.fecha
                     ? 'Próximo paso, ' + F.corta(sg.fecha) + ': ' + (F.TIPO_SIG[sg.tipo] || 'acción').toLowerCase() + (sg.tipo === 'tutela' || sg.tipo === 'accion-popular' ? ' ante un juez si no hay respuesta.' : sg.tipo === 'fallo' ? ' de la tutela.' : '.')
                     : (it.pendiente ? 'Falta: ' + it.pendiente : 'Última novedad: ' + F.corta(u[0]) + '.');
+                // «Cómo va hoy», en una frase: es lo que más le sirve a quien lee la cartelera.
+                if (it.hoy) nota = CORTA_HOY ? it.hoy.split(/(?<=\.)\s/)[0] : it.hoy;
                 var nodo = li(it, [['m', nota]]);
                 // Decisión de un juez a favor (campo «logros» con tipo «juez»): al comienzo de la misma línea,
                 // resaltada, para no ocupar un renglón más en la hoja.

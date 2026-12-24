@@ -13,7 +13,7 @@ Uso:
         Igual que importar, pero desde una lista JSON con los mismos campos.
 
 Columnas de la hoja (fila 1):
-    estado | fecha | numero | titulo | entidad | plazo_dias | novedades | pendiente | enviados | fotos | documentos | siguiente | logros
+    estado | fecha | numero | titulo | entidad | plazo_dias | novedades | pendiente | enviados | fotos | documentos | siguiente | logros | clave | nombre | hoy | correos
 
     estado      «Ya se hizo», «En trámite» o «Esperando respuesta»
                 (también vale: hecho, tramite, espera)
@@ -41,6 +41,12 @@ Columnas de la hoja (fila 1):
                 tipo: tutela, accion-popular, audiencia, revision o fallo (acción ya presentada). La fecha es la prevista
                 (puede faltar:  [tutela]: texto). Alimenta «Acciones ante los jueces».
                 Si la hoja no tiene esta columna, se conserva el que ya estaba publicado.
+    clave       opcional. Nombre corto y fijo del proceso, en minúsculas y con guiones (arbol-carrera-16).
+                Con él se arma el enlace directo a la tarjeta: jaclosprofesionales.com/#proceso-arbol-carrera-16
+    nombre      opcional. Nombre corto y sencillo del proceso, como lo diría un vecino («El árbol de la Carrera 16»).
+    hoy         opcional. En una o dos frases sencillas, cómo va el proceso hoy (el resultado hasta la fecha).
+    correos     opcional. Correos del proceso en el archivo de la Junta:  12 enviados / 30 recibidos
+                (los cuenta herramientas/contar_correos.py sobre el índice de correos del Drive).
     logros      opcional. Resultados concretos ya conseguidos, uno por línea:  AAAA-MM-DD: texto
                 Con [juez] si es una decisión de un juez a favor (fallo, medida cautelar):
                   2026-12-03 [juez]: Fallo de tutela a favor de la Junta…
@@ -62,7 +68,7 @@ ARCHIVO_JS = RAIZ / "js" / "actuaciones.js"
 INICIO = "/* INICIO-ACTUACIONES */"
 FIN = "/* FIN-ACTUACIONES */"
 
-CAMPOS = ["estado", "fecha", "numero", "titulo", "entidad", "plazo", "enviados", "novedades", "pendiente", "siguiente", "logros", "fotos", "documentos"]
+CAMPOS = ["clave", "nombre", "estado", "fecha", "numero", "titulo", "entidad", "plazo", "enviados", "correos", "hoy", "novedades", "pendiente", "siguiente", "logros", "fotos", "documentos"]
 COLUMNAS = ["estado", "fecha", "numero", "titulo", "entidad", "plazo_dias", "novedades", "pendiente"]
 COLUMNA_FOTOS = "fotos"
 COLUMNA_DOCS = "documentos"
@@ -70,7 +76,9 @@ LISTAS = (COLUMNA_FOTOS, COLUMNA_DOCS)  # columnas opcionales con «archivo | de
 COLUMNA_ENVIADOS = "enviados"
 COLUMNA_SIGUIENTE = "siguiente"
 COLUMNA_LOGROS = "logros"
-OPCIONALES = (COLUMNA_ENVIADOS,) + LISTAS + (COLUMNA_SIGUIENTE, COLUMNA_LOGROS)  # si faltan en la hoja, se conservan los valores publicados
+TEXTOS = ("clave", "nombre", "hoy")  # columnas opcionales de texto corto
+COLUMNA_CORREOS = "correos"
+OPCIONALES = (COLUMNA_ENVIADOS,) + LISTAS + (COLUMNA_SIGUIENTE, COLUMNA_LOGROS) + TEXTOS + (COLUMNA_CORREOS,)  # si faltan en la hoja, se conservan los valores publicados
 TIPOS_LOGRO = {"juez": "juez", "fallo": "juez", "judicial": "juez"}
 RE_LOGRO = re.compile(r"^\s*([\d/-]+)\s*(?:\[\s*([^\]]+?)\s*\])?\s*[:|–-]\s*(.+)$")
 TIPOS_SIGUIENTE = {"tutela": "tutela", "accion-popular": "accion-popular", "acción popular": "accion-popular",
@@ -240,7 +248,22 @@ def normalizar(item, donde):
         limpios.append([leer_fecha(lg[0], donde), texto] + ([TIPOS_LOGRO[tipo]] if tipo else []))
     limpios.sort(key=lambda lg: lg[0])
 
+    correos = item.get("correos") or [0, 0]
+    if isinstance(correos, str):
+        nums = re.findall(r"\d+", correos)
+        if len(nums) != 2:
+            raise ErrorDatos(f"{donde}: «correos» debe ir como  12 enviados / 30 recibidos")
+        correos = nums
+    correos = [int(correos[0]), int(correos[1])]
+    clave = str(item.get("clave", "") or "").strip().lower()
+    if clave and not re.fullmatch(r"[a-z0-9-]+", clave):
+        raise ErrorDatos(f"{donde}: la clave «{clave}» solo puede llevar minúsculas, números y guiones")
+
     limpio = {
+        "clave": clave,
+        "nombre": str(item.get("nombre", "") or "").strip(),
+        "correos": correos,
+        "hoy": str(item.get("hoy", "") or "").strip(),
         "estado": estado,
         "fecha": leer_fecha(item.get("fecha"), donde),
         "numero": str(item.get("numero", "") or "").strip(),
@@ -255,7 +278,7 @@ def normalizar(item, donde):
         "fotos": fotos,
         "documentos": documentos,
     }
-    for campo in ("numero", "titulo", "entidad", "pendiente"):
+    for campo in ("numero", "titulo", "entidad", "pendiente", "nombre", "hoy"):
         revisar_privacidad(limpio[campo], f"{donde} ({campo})")
     for nov in limpio["novedades"]:
         revisar_privacidad(nov[1], f"{donde} (novedades)")
@@ -345,7 +368,7 @@ def importar_csv(ruta):
         it = normalizar(fila, f"Fila {n}")
         previa = previas.get((it["fecha"], it["titulo"]), {})
         for c in sin_columna:
-            it[c] = previa.get(c, 0 if c == COLUMNA_ENVIADOS else [])
+            it[c] = previa.get(c, 0 if c == COLUMNA_ENVIADOS else "" if c in TEXTOS else [0, 0] if c == COLUMNA_CORREOS else [])
         conservar_tipos(it, previa)
         items.append(it)
     revisar_enviados(items)
@@ -384,7 +407,9 @@ def exportar_csv(ruta):
                 it.get(COLUMNA_ENVIADOS, 0),
             ] + ["\n".join(f"{a} | {d}" for a, d in it.get(c, [])) for c in LISTAS]
               + [linea_siguiente(it.get(COLUMNA_SIGUIENTE)),
-                 "\n".join(linea_logro(lg) for lg in it.get(COLUMNA_LOGROS, []))])
+                 "\n".join(linea_logro(lg) for lg in it.get(COLUMNA_LOGROS, []))]
+              + [it.get(c, "") for c in TEXTOS]
+              + ["{} enviados / {} recibidos".format(*(it.get(COLUMNA_CORREOS) or [0, 0]))])
     print(f"OK: {len(items)} actuaciones exportadas a {ruta}")
 
 

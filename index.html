@@ -45,7 +45,7 @@
     <!-- La fuente no bloquea la primera pintura: mientras llega se usa la del sistema -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261224">
 
     <script>
         // Tamaño de letra elegido por el visitante (antes de pintar, para evitar saltos)
@@ -221,7 +221,7 @@
                 </div>
                 <div class="hero__stat">
                     <span class="hero__stat-number" data-count="12" data-act-count-attr="total">0</span>
-                    <span class="hero__stat-label">Actuaciones publicadas, con soporte</span>
+                    <span class="hero__stat-label">Procesos del barrio, con soporte</span>
                 </div>
                 <div class="hero__stat">
                     <span class="hero__stat-number" data-count="18" data-act-count-attr="enviados">0</span>
@@ -304,21 +304,21 @@
         <section class="section section--alt" id="actuaciones">
             <div class="container">
                 <span class="section__badge fade-in">Así vamos</span>
-                <h2 class="section__title fade-in">Actuaciones de la Junta</h2>
-                <p class="section__subtitle fade-in">Lo que ya se hizo, lo que hemos solicitado y lo que sigue esperando respuesta, con sus fechas. Cada punto tiene su oficio o radicado de soporte.</p>
+                <h2 class="section__title fade-in">Así van los procesos de la Junta</h2>
+                <p class="section__subtitle fade-in">Cada tema del barrio es un <strong>proceso</strong>: lo que pidió la Junta, lo que respondieron las entidades y cómo va hoy. Todo tiene su oficio o radicado de soporte.</p>
 
                 <nav class="act-summary fade-in" aria-label="Resumen de actuaciones">
-                    <a href="#act-col-hecho" class="act-chip act-chip--hecho">
+                    <a href="#procesos" class="act-chip act-chip--hecho" data-proc-filtro="hecho">
                         <span class="act-chip__icon" aria-hidden="true">✅</span>
                         <span class="act-chip__num" data-act-count="hecho">4</span>
                         <span class="act-chip__label">Ya se hizo</span>
                     </a>
-                    <a href="#act-col-tramite" class="act-chip act-chip--tramite">
+                    <a href="#procesos" class="act-chip act-chip--tramite" data-proc-filtro="tramite">
                         <span class="act-chip__icon" aria-hidden="true">🔄</span>
                         <span class="act-chip__num" data-act-count="tramite">3</span>
                         <span class="act-chip__label">En trámite</span>
                     </a>
-                    <a href="#act-col-espera" class="act-chip act-chip--espera">
+                    <a href="#procesos" class="act-chip act-chip--espera" data-proc-filtro="espera">
                         <span class="act-chip__icon" aria-hidden="true">⏳</span>
                         <span class="act-chip__num" data-act-count="espera">5</span>
                         <span class="act-chip__label">Esperando respuesta</span>
@@ -333,7 +333,8 @@
                     <li><span class="semaforo__punto semaforo__punto--espera" aria-hidden="true"></span><span><strong>Rojo:</strong> esperando respuesta</span></li>
                 </ul>
 
-                <p class="act-enviados fade-in"><span aria-hidden="true">📤</span> La Junta ha enviado <strong><span data-act-count="enviados">18</span> oficios, peticiones y escritos</strong> a las entidades y a los juzgados. <a href="#gestion" class="contact__link">Ver mes a mes →</a></p>
+                <p class="act-enviados fade-in"><span aria-hidden="true">📤</span> La Junta ha enviado <strong><span data-act-count="enviados">74</span> oficios, peticiones y escritos</strong> a las entidades y a los juzgados. <a href="#gestion" class="contact__link">Ver mes a mes →</a></p>
+                <p class="act-enviados act-correo fade-in" data-correo hidden><span aria-hidden="true">✉️</span> En el correo de la Junta hay <strong><span data-correo-n="total">514</span> mensajes guardados</strong> desde mayo de 2026: <span data-correo-n="enviados">166</span> enviados y <span data-correo-n="recibidos">348</span> recibidos (al <span data-correo-n="corte">23 de diciembre de 2026</span>). Aquí están ordenados por proceso, para que sea fácil seguirlos.</p>
                 <p class="act-enviados act-logros fade-in"><span aria-hidden="true">🏆</span> Resultados: <strong><span data-act-count="logros">9</span> logros con soporte</strong>, entre ellos <strong><span data-act-count="jueces">3</span> decisiones de jueces a favor</strong> de la Junta y de la comunidad. <a href="#resultados" class="contact__link">Ver los resultados →</a></p>
 
                 <div class="act-toolbar fade-in">
@@ -346,40 +347,42 @@
                     </div>
                 </div>
 
-                <div class="act-board">
-                    <div class="act-col act-col--hecho" id="act-col-hecho">
-                        <h3 class="act-col__title"><span aria-hidden="true">✅</span> Ya se hizo</h3>
-                        <p class="act-col__hint">Cumplido o con respuesta de fondo.</p>
-                        <ol class="act-list" data-act-list="hecho"></ol>
+                <div class="procesos" id="procesos">
+                    <h3 class="block__title"><span aria-hidden="true">🗂️</span> Los procesos, uno por uno</h3>
+                    <p class="procesos__ayuda"><span aria-hidden="true">👉</span> <strong>Toca un proceso</strong> para ver cómo va, qué envió la Junta y qué le respondieron, en orden de fechas. Arriba están los que tuvieron novedades más recientes.</p>
+
+                    <div class="procesos__filtros" role="group" aria-label="Elegir cuáles procesos ver">
+                        <button type="button" class="proc-filtro is-activo" data-proc-filtro="todos" aria-pressed="true">Todos <span class="proc-filtro__n" data-act-count="total">23</span></button>
+                        <button type="button" class="proc-filtro proc-filtro--espera" data-proc-filtro="espera" aria-pressed="false"><span class="semaforo__punto semaforo__punto--espera" aria-hidden="true"></span> Esperando respuesta <span class="proc-filtro__n" data-act-count="espera">1</span></button>
+                        <button type="button" class="proc-filtro proc-filtro--tramite" data-proc-filtro="tramite" aria-pressed="false"><span class="semaforo__punto semaforo__punto--tramite" aria-hidden="true"></span> En trámite <span class="proc-filtro__n" data-act-count="tramite">16</span></button>
+                        <button type="button" class="proc-filtro proc-filtro--hecho" data-proc-filtro="hecho" aria-pressed="false"><span class="semaforo__punto semaforo__punto--hecho" aria-hidden="true"></span> Ya se hizo <span class="proc-filtro__n" data-act-count="hecho">6</span></button>
                     </div>
-                    <div class="act-col act-col--tramite" id="act-col-tramite">
-                        <h3 class="act-col__title"><span aria-hidden="true">🔄</span> En trámite</h3>
-                        <p class="act-col__hint">Solicitado o en curso: ya hay avances, pero no ha terminado.</p>
-                        <ol class="act-list" data-act-list="tramite"></ol>
+
+                    <div class="procesos__buscar">
+                        <label for="proc-q" class="form__label"><span aria-hidden="true">🔎</span> Buscar un tema</label>
+                        <input type="search" id="proc-q" class="form__input" placeholder="Escribe una palabra: árbol, basuras, luz, cámaras…" autocomplete="off" enterkeyhint="search">
                     </div>
-                    <div class="act-col act-col--espera" id="act-col-espera">
-                        <h3 class="act-col__title"><span aria-hidden="true">⏳</span> Esperando respuesta</h3>
-                        <p class="act-col__hint">Radicado y aún sin respuesta. Primero lo que más lleva esperando.</p>
-                        <ol class="act-list" data-act-list="espera"></ol>
-                    </div>
+                    <p class="procesos__msg" data-proc-msg role="status" aria-live="polite"></p>
+
+                    <ol class="proc-lista" data-proc-lista></ol>
                 </div>
 
                 <noscript>
-                    <p class="seguimiento__note">Para ver el tablero de actuaciones, activa JavaScript en tu navegador o pide el informe al correo <a href="mailto:jaclosprofesionales@gmail.com" class="contact__link">jaclosprofesionales@gmail.com</a>.</p>
+                    <p class="seguimiento__note">Para ver la lista de procesos, activa JavaScript en tu navegador o pide el informe al correo <a href="mailto:jaclosprofesionales@gmail.com" class="contact__link">jaclosprofesionales@gmail.com</a>.</p>
                 </noscript>
 
                 <div class="jud" id="acciones-judiciales">
                     <h3 class="block__title fade-in">⚖️ Acciones ante los jueces</h3>
                     <p class="jud__lead fade-in">Cuando las entidades no responden o no cumplen, la Junta acude a los jueces. Primero están los casos que ya tienen una decisión a favor; después, los que siguen en curso y las acciones que vienen (<span data-jud-count>2</span> por ahora), con sus fechas.</p>
                     <div class="jud__lista" data-judicial>
-                        <p>Tutelas ganadas: 2026-00891 (ASOCOMUNAL), fallo a favor del 2 de diciembre de 2026, y 2026-00308 (predios y sede comunal, petición JAC-015), fallo a favor del 3 de diciembre: los jueces ordenaron responder de fondo en 48 horas. Acción popular 2026-00180 (Calle 6 Norte): medida cautelar decretada y audiencia de pacto de cumplimiento el 4 de marzo de 2027. Acción popular 2026-00283 (árbol y guadual de la Carrera 16): el 1 de diciembre el juzgado la envió al Tribunal Administrativo del Quindío, que es el competente. Próxima: tutela por el alumbrado de la Carrera 18A, si el operador no responde.</p>
+                        <p>Tutelas ganadas: 2026-00891 (ASOCOMUNAL), fallo a favor del 2 de diciembre de 2026, y 2026-00308 (predios y sede comunal), fallo a favor del 3 de diciembre, que el Municipio impugnó y está en segunda instancia. Tutela 2026-00381 (cables sueltos), admitida el 21 de diciembre: falta el fallo. Tutela urgente por el árbol de la Carrera 16, presentada el 24 de diciembre. Acción popular 2026-00180 (Calle 6 Norte): medida cautelar decretada y audiencia el 4 de marzo de 2027. Acción popular 2026-00283 (árbol de la Carrera 16): enviada al Tribunal Administrativo del Quindío.</p>
                     </div>
                     <p class="act-mesames"><button type="button" class="act-btn" data-listen="#acciones-judiciales" hidden><span aria-hidden="true">🔊</span> Escuchar</button></p>
                 </div>
 
                 <p class="act-legal fade-in"><strong>¿Qué es el plazo legal?</strong> Según la Ley 1755 de 2015, las entidades deben responder un derecho de petición en <strong>15 días hábiles</strong>, o en <strong>10</strong> si se piden documentos o información. Aquí se cuentan solo días hábiles: sin sábados, domingos ni festivos. Cuando el plazo vence, la Junta puede insistir, pedir el apoyo de la Personería o presentar una <strong>acción de tutela</strong> ante un juez (ver <a href="#acciones-judiciales" class="contact__link">Acciones ante los jueces</a>).</p>
 
-                <p class="act-legal fade-in"><strong>📄 ¿Puedo ver los documentos?</strong> Sí. En cada tarjeta están las cartas que envió la Junta y las respuestas de las entidades, en PDF. Se publican <strong>sin cédulas, teléfonos, correos personales, direcciones particulares ni firmas</strong>: eso es lo que aparece tapado en gris. Si necesitas una copia completa de un documento de la Junta, pídela por escrito a la Secretaría.</p>
+                <p class="act-legal fade-in"><strong>📄 ¿Puedo ver los documentos?</strong> Sí. Al abrir cada proceso están las cartas que envió la Junta y las respuestas de las entidades, en PDF. Se publican <strong>sin cédulas, teléfonos, correos personales, direcciones particulares ni firmas</strong>: eso es lo que aparece tapado en gris. Si necesitas una copia completa de un documento de la Junta, pídela por escrito a la Secretaría.</p>
 
                 <details class="glossary act-glossary fade-in">
                     <summary>📘 ¿Qué significan estas palabras?</summary>
@@ -1709,8 +1712,8 @@
     <!-- Volver arriba -->
     <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">&#9650;</button>
 
-    <script src="js/actuaciones.js" defer></script>
-    <script src="js/tablero.js" defer></script>
+    <script src="js/actuaciones.js?v=20261224" defer></script>
+    <script src="js/tablero.js?v=20261224" defer></script>
     <script src="js/negocios.js" defer></script>
     <script src="js/cuentas.js" defer></script>
     <script src="js/directorio.js" defer></script>

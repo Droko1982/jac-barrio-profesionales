@@ -1,6 +1,6 @@
 /* ==========================================================================
    Tablero «Así vamos» — JAC Barrio Los Profesionales
-   Dibuja las actuaciones (ya se hizo · en trámite · esperando respuesta),
+   Dibuja los procesos (ya se hizo · en trámite · esperando respuesta),
    la línea de tiempo, los contadores, la ficha de la Asamblea, y los
    botones Escuchar, Compartir y Copiar. Los datos vienen de js/actuaciones.js.
    ========================================================================== */
@@ -105,7 +105,7 @@
     logros.sort(function (a, b) { return b.fecha.localeCompare(a.fecha) || a.it.titulo.localeCompare(b.it.titulo); });
     conteo.logros = logros.length;
     conteo.jueces = logros.filter(function (l) { return l.juez; }).length;
-    function idTarjeta(it) { return 'act-' + D.actuaciones.indexOf(it); }
+    function idTarjeta(it) { return 'proceso-' + (it.clave || D.actuaciones.indexOf(it)); }
 
     /* ---------- Contadores y fecha de actualización ---------- */
     $all('[data-act-count]').forEach(function (e) {
@@ -120,6 +120,15 @@
         e.textContent = larga(D.actualizado);
         if (e.tagName === 'TIME') e.dateTime = D.actualizado;
     });
+
+    /* ---------- Correo de la Junta: cuántos mensajes hay guardados ---------- */
+    if (D.correo && D.correo.total) {
+        $all('[data-correo-n]').forEach(function (e) {
+            var k = e.getAttribute('data-correo-n');
+            e.textContent = k === 'corte' ? larga(D.correo.corte) : D.correo[k];
+        });
+        $all('[data-correo]').forEach(function (e) { e.hidden = false; });
+    }
 
     /* ---------- Íconos de entidades (ayudan a reconocer a quién se dirigió) ---------- */
     var ICONOS = [
@@ -254,33 +263,125 @@
         return det;
     }
 
-    /* ---------- Tarjetas ---------- */
-    function tarjeta(it) {
-        var li = el('li', 'act-card act-card--' + it.estado);
-        li.id = idTarjeta(it);
+    /* ---------- Procesos: una tarjeta por proceso, con lo enviado y lo respondido, en orden ----------
+       Cada tarjeta se abre y se cierra (details). Cerrada muestra lo esencial: el estado (color),
+       el nombre sencillo, cómo va hoy, la fecha de la última novedad y cuántos escritos, respuestas
+       y correos lleva. Abierta muestra la correspondencia como una conversación: a la izquierda lo
+       que envió la Junta y a la derecha lo que respondieron las entidades y los jueces. */
+    var ESTADO_TXT = { hecho: 'Ya se hizo', tramite: 'En trámite', espera: 'Esperando respuesta' };
+    var PASO = {
+        enviado: { icono: '📤', quien: 'La Junta envió' },
+        respuesta: { icono: '📨', quien: 'Respondieron' },
+        visita: { icono: '🤝', quien: 'Visita o reunión' },
+        avance: { icono: '📌', quien: 'Novedad' },
+        antecedente: { icono: '🗂️', quien: 'Antecedente' }
+    };
+    var URL_SITIO = 'https://jaclosprofesionales.com/';
+    function nombreDe(it) { return it.nombre || it.titulo; }
+    function cuentaPasos(it) {
+        var c = { enviado: 0, respuesta: 0, visita: 0, avance: 0, antecedente: 0 };
+        it.novedades.forEach(function (n) {
+            var t = PASO[n[2]] ? n[2] : 'avance';
+            c[t] += t === 'enviado' ? (n[3] || 1) : 1;
+        });
+        return c;
+    }
+    function correosDe(it) { var c = it.correos || [0, 0]; return { enviados: c[0] || 0, recibidos: c[1] || 0, total: (c[0] || 0) + (c[1] || 0) }; }
 
-        var top = el('div', 'act-card__top');
-        var t = el('time', 'act-card__date', corta(it.fecha));
-        t.dateTime = it.fecha;
-        top.appendChild(t);
-        if (it.numero) top.appendChild(el('span', 'act-card__num', it.numero));
-        li.appendChild(top);
-
-        li.appendChild(el('h4', 'act-card__title', it.titulo));
-
-        if (it.entidad) {
-            var ent = el('p', 'act-card__entity');
-            var ics = iconosEntidad(it.entidad);
-            if (ics) {
-                var spanIc = el('span', 'act-card__icons', ics);
-                spanIc.setAttribute('aria-hidden', 'true');
-                ent.appendChild(spanIc);
-            }
-            if (it.estado !== 'hecho') ent.appendChild(el('span', 'act-card__label', 'Dirigido a: '));
-            ent.appendChild(document.createTextNode(it.entidad));
-            li.appendChild(ent);
+    function conversacion(it) {
+        var VISIBLES = 4;
+        var n = it.novedades.length, ocultos = n > VISIBLES + 1 ? n - VISIBLES : 0;
+        var cont = el('div', 'conv');
+        var ol = el('ol', 'conv__lista');
+        it.novedades.forEach(function (nv, i) {
+            var tipo = PASO[nv[2]] ? nv[2] : 'avance';
+            var li = el('li', 'conv__paso conv__paso--' + tipo + (i < ocultos ? ' is-antes' : '') + (i === n - 1 && n > 1 ? ' is-ultimo' : ''));
+            var cab = el('p', 'conv__cab');
+            var ic = el('span', 'conv__icono', PASO[tipo].icono);
+            ic.setAttribute('aria-hidden', 'true');
+            cab.appendChild(ic);
+            cab.appendChild(el('span', 'conv__quien', PASO[tipo].quien + (tipo === 'enviado' && nv[3] > 1 ? ' (' + nv[3] + ' escritos)' : '')));
+            var tm = el('time', 'conv__fecha', corta(nv[0]));
+            tm.dateTime = nv[0];
+            cab.appendChild(tm);
+            if (i === n - 1 && n > 1) cab.appendChild(el('span', 'conv__marca', 'Lo último'));
+            li.appendChild(cab);
+            li.appendChild(el('p', 'conv__texto', nv[1]));
+            ol.appendChild(li);
+        });
+        if (ocultos) {
+            var rotulo = '▲ Ver desde el comienzo (' + plural(ocultos, 'paso anterior', 'pasos anteriores') + ')';
+            var btn = el('button', 'act-btn conv__mas', rotulo);
+            btn.type = 'button';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function () {
+                var abierto = cont.classList.toggle('is-completa');
+                btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+                btn.textContent = abierto ? '▼ Ver solo lo más reciente' : rotulo;
+            });
+            cont.appendChild(btn);
         }
-        if (it.fotos && it.fotos.length) li.appendChild(galeria(it));
+        cont.appendChild(ol);
+        return cont;
+    }
+
+    function cifra(icono, num, texto, nota) {
+        var d = el('div', 'proc__cifra');
+        var ic = el('span', 'proc__cifra-icono', icono);
+        ic.setAttribute('aria-hidden', 'true');
+        d.appendChild(ic);
+        d.appendChild(el('strong', 'proc__cifra-num', String(num)));
+        d.appendChild(el('span', 'proc__cifra-texto', texto));
+        if (nota) d.appendChild(el('span', 'proc__cifra-nota', nota));
+        return d;
+    }
+
+    /* Lo que se lee en voz alta de un proceso: corto y en orden, sin leer todo el historial. */
+    function frasesProceso(it) {
+        var c = cuentaPasos(it), u = ultima(it), sg = siguientePaso(it);
+        var f = [nombreDe(it) + '.', 'Estado: ' + ESTADO_TXT[it.estado].toLowerCase() + '.'];
+        if (it.hoy) f.push(it.hoy);
+        if (c.enviado) f.push('La Junta ha enviado ' + plural(c.enviado, 'escrito', 'escritos') + ' y ha recibido ' + plural(c.respuesta, 'respuesta', 'respuestas') + '.');
+        f.push('Lo último, del ' + larga(u[0]) + ': ' + u[1]);
+        if (it.pendiente) f.push('Falta: ' + it.pendiente);
+        if (sg) f.push('Próximo paso: ' + sg.texto);
+        return f;
+    }
+
+    function tarjeta(it) {
+        var li = el('li', 'proc-item');
+        var det = el('details', 'proc proc--' + it.estado);
+        det.id = idTarjeta(it);
+        var c = cuentaPasos(it), u = ultima(it), co = correosDe(it), sig = siguientePaso(it);
+
+        /* --- Cabecera: lo esencial, siempre a la vista --- */
+        var sum = el('summary', 'proc__cab');
+        sum.appendChild(el('span', 'proc__estado', ESTADO_TXT[it.estado]));
+        sum.appendChild(el('h4', 'proc__nombre', nombreDe(it)));
+        if (it.hoy) {
+            var hoy = el('span', 'proc__hoy');
+            hoy.appendChild(el('strong', null, 'Cómo va hoy: '));
+            hoy.appendChild(document.createTextNode(it.hoy));
+            sum.appendChild(hoy);
+        }
+        var meta = el('span', 'proc__meta');
+        meta.appendChild(el('span', 'proc__dato proc__dato--fecha', '📅 Última novedad: ' + corta(u[0])));
+        if (c.enviado) meta.appendChild(el('span', 'proc__dato', '📤 ' + plural(c.enviado, 'escrito enviado', 'escritos enviados')));
+        if (c.respuesta) meta.appendChild(el('span', 'proc__dato', '📨 ' + plural(c.respuesta, 'respuesta', 'respuestas')));
+        if (co.total) meta.appendChild(el('span', 'proc__dato', '✉️ ' + plural(co.total, 'correo', 'correos')));
+        sum.appendChild(meta);
+        var abrir = el('span', 'proc__abrir');
+        abrir.appendChild(el('span', 'proc__abrir-ver', 'Ver el paso a paso'));
+        abrir.appendChild(el('span', 'proc__abrir-cerrar', 'Cerrar'));
+        sum.appendChild(abrir);
+        det.appendChild(sum);
+
+        /* --- Cuerpo: se ve al abrir --- */
+        var cuerpo = el('div', 'proc__cuerpo');
+        var ptit = el('p', 'proc__titulo');
+        ptit.appendChild(el('strong', null, 'De qué se trata: '));
+        ptit.appendChild(document.createTextNode(it.titulo + '.'));
+        cuerpo.appendChild(ptit);
 
         if (it.logros && it.logros.length) {
             var caja = el('div', 'act-card__logros');
@@ -293,7 +394,7 @@
                 pl.appendChild(document.createTextNode(lg[1]));
                 caja.appendChild(pl);
             });
-            li.appendChild(caja);
+            cuerpo.appendChild(caja);
         }
 
         if (it.estado === 'espera') {
@@ -308,69 +409,157 @@
             }
             reloj.appendChild(el('span', 'act-card__clock-icon', p && p.vencido ? '⚠️' : '⏱️'));
             reloj.appendChild(document.createTextNode(' ' + txt));
-            li.appendChild(reloj);
+            cuerpo.appendChild(reloj);
         }
-        var sig = siguientePaso(it);
+        if (it.pendiente) {
+            var pen = el('p', 'act-card__pending');
+            pen.appendChild(el('strong', null, 'Qué falta: '));
+            pen.appendChild(document.createTextNode(it.pendiente));
+            cuerpo.appendChild(pen);
+        }
         if (sig) {
             var nx = el('p', 'act-card__next');
             nx.appendChild(el('span', 'act-card__next-icon', sig.tipo === 'revision' ? '📅' : '⚖️'));
             nx.appendChild(el('strong', null, ' Próximo paso' + (sig.fecha ? ' (' + corta(sig.fecha) + ')' : '') + ': '));
             nx.appendChild(document.createTextNode(sig.texto));
-            li.appendChild(nx);
+            cuerpo.appendChild(nx);
         }
 
-        var u = ultima(it);
-        if (it.novedades.length > 1 || it.estado !== 'espera') {
-            var last = el('p', 'act-card__last');
-            last.appendChild(el('strong', null, (it.novedades.length > 1 ? 'Última novedad, ' : '') + corta(u[0]) + ': '));
-            last.appendChild(document.createTextNode(u[1]));
-            li.appendChild(last);
+        if (c.enviado || c.respuesta || co.total) {
+            var cifras = el('div', 'proc__cifras');
+            cifras.appendChild(cifra('📤', c.enviado, c.enviado === 1 ? 'escrito envió la Junta' : 'escritos envió la Junta'));
+            cifras.appendChild(cifra('📨', c.respuesta, c.respuesta === 1 ? 'respuesta o decisión recibida' : 'respuestas y decisiones recibidas'));
+            if (co.total) {
+                cifras.appendChild(cifra('✉️', co.total, 'correos guardados de este tema',
+                    co.enviados + ' enviados y ' + co.recibidos + ' recibidos, con acuses y avisos'));
+            }
+            cuerpo.appendChild(cifras);
         }
 
-        if (it.pendiente) {
-            var pen = el('p', 'act-card__pending');
-            pen.appendChild(el('strong', null, 'Falta: '));
-            pen.appendChild(document.createTextNode(it.pendiente));
-            li.appendChild(pen);
-        }
+        if (it.fotos && it.fotos.length) cuerpo.appendChild(galeria(it));
 
-        if (it.documentos && it.documentos.length) li.appendChild(documentos(it));
-
-        if (it.novedades.length > 1) {
-            var det = el('details', 'act-card__history');
-            det.appendChild(el('summary', null, 'Ver historial (' + it.novedades.length + ' pasos)'));
-            var ol = el('ol');
-            it.novedades.forEach(function (n) {
-                var item = el('li');
-                var tt = el('time', null, corta(n[0]));
-                tt.dateTime = n[0];
-                item.appendChild(tt);
-                item.appendChild(el('span', null, n[1]));
-                ol.appendChild(item);
-            });
-            det.appendChild(ol);
-            li.appendChild(det);
+        cuerpo.appendChild(el('h5', 'proc__sub', 'Paso a paso: lo que se envió y lo que respondieron'));
+        if (c.enviado && c.respuesta) {
+            var ley = el('p', 'conv__leyenda no-leer');
+            ley.appendChild(el('span', 'conv__ley conv__ley--enviado', '📤 A la izquierda: lo que envió la Junta'));
+            ley.appendChild(el('span', 'conv__ley conv__ley--respuesta', '📨 A la derecha: lo que respondieron'));
+            cuerpo.appendChild(ley);
         }
+        cuerpo.appendChild(conversacion(it));
+
+        if (it.documentos && it.documentos.length) cuerpo.appendChild(documentos(it));
+
+        var ficha = el('dl', 'proc__ficha');
+        var fila = function (dt, dd) {
+            var d = el('div');
+            d.appendChild(el('dt', null, dt));
+            d.appendChild(el('dd', null, dd));
+            ficha.appendChild(d);
+        };
+        fila('Empezó', larga(it.fecha));
+        if (it.numero) fila('Número para preguntar por él', it.numero);
+        if (it.entidad) fila(it.estado === 'hecho' ? 'Quién lo hizo' : 'A quién se le pidió', it.entidad);
+        cuerpo.appendChild(ficha);
+
+        var acc = el('p', 'proc__acciones');
+        var oir = el('button', 'act-btn proc__oir');
+        oir.type = 'button';
+        oir.hidden = true;
+        oir.innerHTML = '<span aria-hidden="true">🔊</span> Escuchar este proceso';
+        oir.addEventListener('click', function () { leer(frasesProceso(it), oir); });
+        acc.appendChild(oir);
+        var wa = el('a', 'act-btn act-btn--wa');
+        wa.href = 'https://wa.me/?text=' + encodeURIComponent(nombreDe(it) + ' — ' + (it.hoy || ESTADO_TXT[it.estado]) +
+            ' 👉 ' + URL_SITIO + '#' + det.id);
+        wa.target = '_blank';
+        wa.rel = 'noopener';
+        wa.innerHTML = '<span aria-hidden="true">💬</span> Enviar por WhatsApp';
+        acc.appendChild(wa);
+        var cerrar = el('button', 'act-btn', '▲ Cerrar');
+        cerrar.type = 'button';
+        cerrar.addEventListener('click', function () {
+            det.open = false;
+            sum.focus();
+            if (det.scrollIntoView) det.scrollIntoView({ block: 'nearest' });
+        });
+        acc.appendChild(cerrar);
+        cuerpo.appendChild(acc);
+
+        det.appendChild(cuerpo);
+        li.appendChild(det);
         return li;
     }
 
-    $all('[data-act-list]').forEach(function (lista) {
-        var estado = lista.getAttribute('data-act-list');
-        var propios = items.filter(function (it) { return it.estado === estado; });
-        if (estado === 'espera') {
-            // Lo que más lleva esperando, primero
-            propios.sort(function (a, b) { return a.fecha.localeCompare(b.fecha); });
-        } else {
-            // Lo más reciente, primero (según la fecha que se muestra en la tarjeta)
-            propios.sort(function (a, b) { return b.fecha.localeCompare(a.fecha); });
+    var listaProc = document.querySelector('[data-proc-lista]');
+    if (listaProc) {
+        // Primero lo que se movió más recientemente.
+        var ordenados = items.slice().sort(function (a, b) {
+            return ultima(b)[0].localeCompare(ultima(a)[0]) || b.fecha.localeCompare(a.fecha);
+        });
+        listaProc.textContent = '';
+        ordenados.forEach(function (it) { listaProc.appendChild(tarjeta(it)); });
+
+        var llano = function (s) {
+            s = String(s || '').toLowerCase();
+            return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
+        };
+        var textos = ordenados.map(function (it) {
+            return llano([it.nombre, it.titulo, it.entidad, it.numero, it.hoy, it.pendiente].join(' ') + ' ' +
+                it.novedades.map(function (n) { return n[1]; }).join(' '));
+        });
+        var filtro = 'todos', consulta = '';
+        var msg = document.querySelector('[data-proc-msg]');
+        var campo = document.getElementById('proc-q');
+        var botones = $all('button[data-proc-filtro]');
+        var aplicar = function () {
+            var visibles = 0;
+            Array.prototype.forEach.call(listaProc.children, function (li, i) {
+                var ok = (filtro === 'todos' || ordenados[i].estado === filtro) && (!consulta || textos[i].indexOf(consulta) >= 0);
+                li.hidden = !ok;
+                if (ok) visibles++;
+            });
+            botones.forEach(function (b) {
+                var activo = b.getAttribute('data-proc-filtro') === filtro;
+                b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+                b.classList.toggle('is-activo', activo);
+            });
+            if (msg) {
+                var que = filtro === 'todos' ? '' : ' «' + ESTADO_TXT[filtro].toLowerCase() + '»';
+                msg.textContent = !visibles
+                    ? 'No hay procesos' + que + (consulta ? ' con esa palabra' : '') + '. Prueba con otra palabra o toca «Todos».'
+                    : (filtro === 'todos' && !consulta ? '' : 'Mostrando ' + plural(visibles, 'proceso', 'procesos') + que +
+                        (consulta ? ' con la palabra «' + campo.value.trim() + '»' : '') + '.');
+            }
+        };
+        var fijarFiltro = function (f) { filtro = ESTADO_TXT[f] ? f : 'todos'; aplicar(); };
+        botones.forEach(function (b) {
+            b.addEventListener('click', function () { fijarFiltro(b.getAttribute('data-proc-filtro')); });
+        });
+        // Las tres cifras grandes de arriba también filtran la lista.
+        $all('a[data-proc-filtro]').forEach(function (a) {
+            a.addEventListener('click', function () { fijarFiltro(a.getAttribute('data-proc-filtro')); });
+        });
+        if (campo) {
+            campo.addEventListener('input', function () { consulta = llano(campo.value.trim()); aplicar(); });
         }
-        lista.textContent = '';
-        if (!propios.length) {
-            lista.appendChild(el('li', 'act-empty', 'Nada por ahora.'));
-            return;
-        }
-        propios.forEach(function (it) { lista.appendChild(tarjeta(it)); });
-    });
+        aplicar();
+
+        /* Enlace directo a un proceso (#proceso-clave): se quita el filtro, se abre y se muestra. */
+        var abrirPorEnlace = function () {
+            var id = '';
+            try { id = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e) { return; }
+            if (id.indexOf('proceso-') !== 0) return;
+            var d = document.getElementById(id);
+            if (!d) return;
+            if (campo) campo.value = '';
+            consulta = '';
+            fijarFiltro('todos');
+            d.open = true;
+            window.setTimeout(function () { if (d.scrollIntoView) d.scrollIntoView({ block: 'start' }); }, 60);
+        };
+        window.addEventListener('hashchange', abrirPorEnlace);
+        abrirPorEnlace();
+    }
 
     /* ---------- Acciones ante los jueces (#acciones-judiciales) ----------
        En curso: actuaciones cuyo número empieza por «Acción popular» o «Tutela».
@@ -490,9 +679,9 @@
             tm.dateTime = lg.fecha;
             cuerpo.appendChild(tm);
             cuerpo.appendChild(el('p', 'res__texto', lg.texto));
-            var a = el('a', 'res__ver no-leer', 'Ver la actuación y sus documentos →');
+            var a = el('a', 'res__ver no-leer', 'Ver el proceso y sus documentos →');
             a.href = '#' + idTarjeta(lg.it);
-            a.setAttribute('aria-label', 'Ver la actuación: ' + lg.it.titulo);
+            a.setAttribute('aria-label', 'Ver el proceso: ' + nombreDe(lg.it));
             cuerpo.appendChild(a);
             li.appendChild(cuerpo);
             olR.appendChild(li);
@@ -631,7 +820,10 @@
                     cuerpo.appendChild(el('span', 'gpaso__tipo', TIPO_INFO[p.tipo].icono + ' ' + TIPO_INFO[p.tipo].texto +
                         (p.cantidad > 1 ? ' · ' + p.cantidad + ' escritos' : '')));
                     cuerpo.appendChild(el('span', 'gpaso__estado gpaso__estado--' + est, 'Hoy: ' + ESTADO_PASO[est]));
-                    cuerpo.appendChild(el('strong', 'act-tl__title', p.it.titulo));
+                    var aProc = el('a', 'act-tl__title gpaso__proc', nombreDe(p.it));
+                    aProc.href = '#' + idTarjeta(p.it);
+                    aProc.title = 'Ver todo el proceso: ' + p.it.titulo;
+                    cuerpo.appendChild(aProc);
                     cuerpo.appendChild(el('span', 'act-tl__text', p.texto));
                     li.appendChild(cuerpo);
                     ol.appendChild(li);
@@ -849,7 +1041,7 @@
             window.speechSynthesis.addEventListener('voiceschanged', function () { window.speechSynthesis.getVoices(); });
         }
         window.addEventListener('pagehide', detenerLectura);
-        $all('[data-listen], #act-listen, #hero-listen').forEach(function (b) {
+        $all('[data-listen], #act-listen, #hero-listen, .proc__oir').forEach(function (b) {
             b.hidden = false;
             b.setAttribute('data-etiqueta', b.innerHTML);
             b.setAttribute('aria-pressed', 'false');
@@ -868,7 +1060,7 @@
             var partes = [
                 'Actuaciones de la Junta de Acción Comunal del barrio Los Profesionales, actualizadas al ' + larga(D.actualizado) + '.',
                 'La Junta ha enviado ' + conteo.enviados + ' oficios, peticiones y escritos a las entidades.',
-                'De las ' + conteo.total + ' actuaciones, ya se hicieron ' + conteo.hecho + '. Hay ' + conteo.tramite +
+                'De las ' + conteo.total + ' procesos, ya se hicieron ' + conteo.hecho + '. Hay ' + conteo.tramite +
                     ' en trámite y ' + conteo.espera + ' esperando respuesta.'
             ];
             var jueces = logros.filter(function (l) { return l.juez; });
@@ -882,7 +1074,7 @@
                 partes.push('Esperando respuesta.');
                 esp.forEach(function (it) {
                     var p = plazoDe(it);
-                    partes.push(it.titulo + '. Radicado el ' + larga(it.fecha) +
+                    partes.push(nombreDe(it) + '. Radicado el ' + larga(it.fecha) +
                         (p && p.vencido ? '; el plazo legal ya venció.' : '.') + (siguientePaso(it) ? ' ' + siguientePaso(it).texto : ''));
                 });
             }
@@ -890,13 +1082,13 @@
             if (tra.length) {
                 partes.push('En trámite.');
                 tra.forEach(function (it) {
-                    partes.push(it.titulo + '. Última novedad: ' + ultima(it)[1] + (it.pendiente ? ' Falta: ' + it.pendiente : ''));
+                    partes.push(nombreDe(it) + '. ' + (it.hoy || 'Última novedad: ' + ultima(it)[1]));
                 });
             }
             var hec = items.filter(function (i) { return i.estado === 'hecho'; });
             if (hec.length) {
                 partes.push('Ya se hizo.');
-                hec.forEach(function (it) { partes.push(it.titulo + '.'); });
+                hec.forEach(function (it) { partes.push(nombreDe(it) + '.'); });
             }
             partes.push('Para hacer una solicitud, escriba al correo de la Junta o use el formulario del portal.');
             return partes;
@@ -913,7 +1105,7 @@
                 'Te damos la bienvenida a la página de la Junta de Acción Comunal del barrio Los Profesionales, en la comuna 10 de Armenia.',
                 'Aquí te contamos, en palabras sencillas, lo que ya se hizo, lo que hemos pedido y lo que sigue esperando respuesta.',
                 'La Junta ha enviado ' + conteo.enviados + ' oficios, peticiones y escritos a las entidades.',
-                'De las ' + conteo.total + ' actuaciones, ya se hicieron ' + conteo.hecho + ', hay ' + conteo.tramite +
+                'De las ' + conteo.total + ' procesos, ya se hicieron ' + conteo.hecho + ', hay ' + conteo.tramite +
                     ' en trámite y ' + conteo.espera + ' esperando respuesta.'
             ];
             if (conteo.logros) {
@@ -924,12 +1116,12 @@
                 .sort(function (a, b) { return a.fecha.localeCompare(b.fecha); });
             if (esp.length) {
                 partes.push('Esperando respuesta:');
-                esp.forEach(function (it) { partes.push(it.titulo + '.'); });
+                esp.forEach(function (it) { partes.push(nombreDe(it) + '.'); });
             }
             var tra = items.filter(function (i) { return i.estado === 'tramite'; });
             if (tra.length) {
                 partes.push('En trámite:');
-                tra.forEach(function (it) { partes.push(it.titulo + '.'); });
+                tra.forEach(function (it) { partes.push(nombreDe(it) + '.'); });
             }
             var A = D.asamblea;
             if (A && A.estado === 'convocada' && A.fecha) {
