@@ -168,7 +168,8 @@ window.JAC_DATOS = {
             ["cables-Personeria-2026EE-2526.pdf", "Seguimiento de la Personería, 2026EE-2526 (11 jun 2026)"],
             ["cables-2026EE-9290-traslado-EDEQ.pdf", "Traslado de Planeación a EDEQ, 2026EE-9290 (12 jun 2026)"],
             ["cables-2026EE-9360-respuesta-planeacion.pdf", "Respuesta de Planeación a la Junta, 2026EE-9360 (16 jun 2026)"],
-            ["JAC-017-2026-cableado-telecomunicaciones.pdf", "Oficio JAC-017-2026 a las empresas de telecomunicaciones (22 oct 2026)"]
+            ["JAC-017-2026-cableado-telecomunicaciones.pdf", "Oficio JAC-017-2026 a las empresas de telecomunicaciones (22 oct 2026)"],
+            ["gobierno-11760-cables.pdf", "Respuesta de la Secretaría de Gobierno, SG-PGO-SJC-11760 (18 dic 2026)"]
         ]
     },
     {
@@ -249,6 +250,8 @@ window.JAC_DATOS = {
         "siguiente": ["2027-01-12", "revision", "Los juzgados están en vacancia hasta el 11 de enero, salvo para las tutelas. El 12 de enero la Junta le informará al Tribunal la caída de parte del árbol y le pedirá decidir la medida cautelar de la acción popular."],
         "logros": [],
         "fotos": [
+            ["arbol-caida-anden.jpg", "Ramas caídas sobre el andén, junto a la malla (diciembre de 2026)"],
+            ["arbol-tronco-roto.jpg", "El tronco que quedó partido en la copa del árbol (diciembre de 2026)"],
             ["arbol-casa.jpg", "El árbol inclinado sobre una vivienda y el cableado de la calle (23 jul 2026)"],
             ["arbol-guadual.jpg", "El árbol y el guadual junto a las casas y el alumbrado público (23 jul 2026)"],
             ["arbol-calle.jpg", "Vista desde la calle: la copa del árbol cubre la vía y los cables (23 jul 2026)"]
@@ -291,7 +294,9 @@ window.JAC_DATOS = {
         "documentos": [
             ["JAC-003-2026-presupuesto-participativo.pdf", "Petición JAC-003-2026 (2 jul 2026)"],
             ["JAC-014-2026-presupuesto-seguimiento.pdf", "Oficio JAC-014-2026 (22 oct 2026)"],
-            ["presupuesto-SO-PSP-5179-respuesta.pdf", "Respuesta de la Alcaldía sobre los dos proyectos, SO-PSP-5179 (2 dic 2026)"]
+            ["presupuesto-SO-PSP-5179-respuesta.pdf", "Respuesta de la Alcaldía sobre los dos proyectos, SO-PSP-5179 (2 dic 2026)"],
+            ["presupuesto-SO-PSP-5320.pdf", "Respuesta punto por punto de la Alcaldía, SO-PSP-5320 (16 dic 2026)"],
+            ["presupuesto-SO-PSP-5322.pdf", "Respuesta de la Alcaldía, SO-PSP-5322 (16 dic 2026)"]
         ]
     },
     {
@@ -335,7 +340,8 @@ window.JAC_DATOS = {
             ["JAC-006-2026-predios-comodato.pdf", "Petición JAC-006-2026 (2 jul 2026)"],
             ["JAC-015-2026-predios-seguimiento.pdf", "Oficio JAC-015-2026 (22 oct 2026)"],
             ["tutela-JAC-015-2026-11-20-derecho-de-peticion.pdf", "Acción de tutela por el derecho de petición (20 nov 2026)"],
-            ["tutela-2026-00308-fallo-a-favor.pdf", "Fallo de tutela 266 a favor de la Junta, Juzgado 3.º Penal Municipal para Adolescentes (3 dic 2026)"]
+            ["tutela-2026-00308-fallo-a-favor.pdf", "Fallo de tutela 266 a favor de la Junta, Juzgado 3.º Penal Municipal para Adolescentes (3 dic 2026)"],
+            ["tutela-2026-00308-segunda-instancia.pdf", "Auto que recibe la impugnación en segunda instancia (14 dic 2026)"]
         ]
     },
     {
@@ -513,7 +519,8 @@ window.JAC_DATOS = {
         "logros": [],
         "fotos": [],
         "documentos": [
-            ["JAC-018-2026-alumbrado-carrera-18a.pdf", "Petición JAC-018-2026 (22 oct 2026)"]
+            ["JAC-018-2026-alumbrado-carrera-18a.pdf", "Petición JAC-018-2026 (22 oct 2026)"],
+            ["alumbrado-ISMA-414-26.pdf", "Respuesta del operador del alumbrado, ISMA-414-26 (9 dic 2026)"]
         ]
     },
     {
@@ -564,7 +571,9 @@ window.JAC_DATOS = {
         "siguiente": ["2027-01-07", "revision", "Hacia el 7 de enero de 2027 la EPA tiene programado volver al parque a cortar el césped. La Junta verificará que también recoja los residuos."],
         "logros": [],
         "fotos": [],
-        "documentos": []
+        "documentos": [
+            ["epa-GA-2087-parque-carrera-15.pdf", "Respuesta de la EPA, GA-2087 (21 dic 2026)"]
+        ]
     },
     {
         "clave": "basuras-puntos-criticos",
@@ -588,7 +597,10 @@ window.JAC_DATOS = {
         "siguiente": ["2027-02-17", "revision", "El 17 y 18 de febrero y el 5 y 6 de marzo de 2027, desde las 9:00 a. m., la EPA hará jornadas puerta a puerta en el barrio."],
         "logros": [],
         "fotos": [],
-        "documentos": []
+        "documentos": [
+            ["epa-GA-2099-basuras-puntos.pdf", "Respuesta de la EPA, GA-2099 (22 dic 2026)"],
+            ["gobierno-11763-basuras.pdf", "Respuesta de la Secretaría de Gobierno, SG-PGO-SJC-11763 (18 dic 2026)"]
+        ]
     },
     {
         "clave": "parqueo-y-mascotas",
@@ -612,7 +624,10 @@ window.JAC_DATOS = {
         "siguiente": [],
         "logros": [],
         "fotos": [],
-        "documentos": []
+        "documentos": [
+            ["epa-GA-2105-parqueo-mascotas.pdf", "Respuesta de la EPA, GA-2105 (22 dic 2026)"],
+            ["gobierno-11773-movilidad.pdf", "Respuesta de la Secretaría de Gobierno, SG-PGO-SJC-11773 (18 dic 2026)"]
+        ]
     },
     {
         "clave": "palmas-secas",
